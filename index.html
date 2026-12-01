@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سامانه ارزیابی بلوغ PMO | نسخه دارای لایسنس</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;600;700;800;900&family=Noto+Naskh+Arabic:wght@400;600;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#edf1f7;--panel:#fff;--p2:#f4f7fc;--bd:#dbe2ee;--tx:#13203c;--dim:#52617d;--faint:#8190aa;--navy:#091a40;--navy2:#143272;--gold:#e0a920;--sh:0 1px 2px rgba(15,30,70,.06),0 12px 28px -14px rgba(15,30,70,.28);--r:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--panel:#141b30;--p2:#1a2340;--bd:#27325a;--tx:#eaf0ff;--dim:#a6b3d1;--faint:#7685a8;--sh:0 1px 2px rgba(0,0,0,.4),0 12px 28px -14px rgba(0,0,0,.7)}}
+:root[data-theme="dark"]{--bg:#0b1020;--panel:#141b30;--p2:#1a2340;--bd:#27325a;--tx:#eaf0ff;--dim:#a6b3d1;--faint:#7685a8;--sh:0 1px 2px rgba(0,0,0,.4),0 12px 28px -14px rgba(0,0,0,.7)}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--ff,'Vazirmatn',Tahoma,'Segoe UI',sans-serif);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ---- 3D level colours (0 red, 1 yellow, 2 orange, 3 light green, 4 green, 5 blue) ---- */
+.lv0{--c:#e04437;--cd:#9c2017;--cl:#ff8478;--tc:#fff;--ts:0 1px 1px rgba(0,0,0,.3)}
+.lv1{--c:#f7cf1b;--cd:#b88f05;--cl:#fff285;--tc:#4a3a00;--ts:none}
+.lv2{--c:#f58a1f;--cd:#b4570a;--cl:#ffbd6e;--tc:#fff;--ts:0 1px 1px rgba(0,0,0,.3)}
+.lv3{--c:#97d548;--cd:#5f9a1b;--cl:#cdf58c;--tc:#1d3a05;--ts:none}
+.lv4{--c:#0f9d3f;--cd:#07672a;--cl:#45d479;--tc:#fff;--ts:0 1px 1px rgba(0,0,0,.3)}
+.lv5{--c:#1d6fe8;--cd:#0e48ad;--cl:#6aa9ff;--tc:#fff;--ts:0 1px 1px rgba(0,0,0,.3)}
+.k3d{background:linear-gradient(180deg,var(--cl) 0%,var(--c) 52%,var(--cd) 100%);color:var(--tc);text-shadow:var(--ts);box-shadow:0 4px 0 var(--cd),0 9px 14px -5px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 5px rgba(0,0,0,.18)}
+.k3s{background:linear-gradient(180deg,var(--cl),var(--c) 55%,var(--cd));color:var(--tc);text-shadow:var(--ts);box-shadow:0 2px 0 var(--cd),inset 0 1px 0 rgba(255,255,255,.55)}
+
+/* ---- header ---- */
+header.top{position:sticky;top:0;z-index:60;background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;box-shadow:0 10px 26px -12px rgba(0,0,0,.5);border-bottom:3px solid var(--gold)}
+header.top .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;margin-inline-end:auto}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#ffd869,#c98e0a);display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 3px 0 #8a6006,inset 0 1px 0 rgba(255,255,255,.6)}
+.brand h1{margin:0;font-size:15.5px;font-weight:800}
+.brand p{margin:1px 0 0;font-size:11.5px;opacity:.78}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.1);padding:4px;border-radius:14px}
+.tab{border:0;background:transparent;color:#fff;border-radius:10px;padding:8px 15px;font-size:13px;font-weight:700;cursor:pointer}
+.tab.active{background:#fff;color:var(--navy);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.actions{display:flex;gap:8px;align-items:center}
+.ibtn{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;border-radius:11px;padding:8px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+.ibtn:hover{background:rgba(255,255,255,.2)}
+.ibtn.gold{background:linear-gradient(180deg,#ffd869,#d49a12);color:#3b2a00;border-color:#b58110;box-shadow:0 3px 0 #8a6006}
+.pmenu{position:relative}
+.pcard{display:none;position:absolute;inset-inline-end:0;top:calc(100% + 10px);width:290px;background:var(--panel);color:var(--tx);border:1px solid var(--bd);border-radius:16px;box-shadow:0 24px 50px -16px rgba(0,0,0,.55);padding:16px;z-index:80}
+.pcard.open{display:block}
+.pcard .who{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.pcard .pav{width:72px;height:72px;border-radius:50%;flex:none;overflow:hidden;background:var(--navy2);box-shadow:0 3px 0 #000,0 0 0 3px var(--gold)}.pcard .pav img{width:100%;height:100%;object-fit:cover;display:block}
+.pcard b{display:block;font-size:15px}.pcard small{color:var(--dim);font-size:12px}
+.pcard a{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:12.5px;font-weight:600;padding:9px 11px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);margin-top:7px;direction:ltr;justify-content:flex-end}
+.pcard a:hover{border-color:var(--gold)}
+.ribbon{background:rgba(0,0,0,.28);text-align:center;font-size:12px;padding:5px 10px;letter-spacing:.2px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 110px}
+.view{display:none}.view.active{display:block}
+.hero h2{margin:4px 0 6px;font-size:21px;font-weight:900}
+.hero p{margin:0 0 16px;color:var(--dim);font-size:13.5px;line-height:2;max-width:78ch}
+.card{background:var(--panel);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh);padding:18px;margin-bottom:16px}
+.card h3{margin:0 0 14px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+
+/* ---- six level tiles ---- */
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:4px 0 22px}
+.tile{border-radius:16px;padding:14px 9px 16px;text-align:center;transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile .n{display:block;font-size:36px;font-weight:900;line-height:1}
+.tile .l{display:block;font-size:12.5px;font-weight:800;margin-top:7px}
+.tile .d{display:block;font-size:10.5px;line-height:1.7;margin-top:5px;opacity:.93}
+@media(max-width:820px){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.tiles{grid-template-columns:repeat(2,1fr)}}
+
+/* ---- scoring ---- */
+.rbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rbar select,.rbar input,.dsel{background:var(--p2);border:1px solid var(--bd);border-radius:11px;padding:10px 12px;font-family:inherit;font-size:13.5px;color:var(--tx)}
+.rbar input{flex:1;min-width:170px}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,var(--navy2),var(--navy));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.pill{font-size:11.5px;padding:5px 11px;border-radius:99px;border:1px solid var(--bd);background:var(--p2);color:var(--dim);font-weight:700}
+.pill.ok{color:#0f9d3f;border-color:#0f9d3f}.pill.warn{color:#e04437;border-color:#e04437}
+.sbtn{border:1px solid var(--bd);background:var(--p2);color:var(--tx);border-radius:11px;padding:9px 13px;font-size:12.5px;font-weight:700;cursor:pointer}
+.sbtn:hover{border-color:var(--gold)}
+.progress{display:flex;align-items:center;gap:12px}
+.ptrack{flex:1;height:14px;border-radius:99px;background:var(--p2);border:1px solid var(--bd);overflow:hidden}
+.ptrack>div{height:100%;width:0;border-radius:99px;background:linear-gradient(180deg,#6aa9ff,#1d6fe8 55%,#0e48ad);box-shadow:inset 0 2px 0 rgba(255,255,255,.5);transition:width .3s}
+.ptxt{font-size:12.5px;font-weight:800;color:var(--dim);white-space:nowrap}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--bd);background:var(--p2);color:var(--dim);border-radius:99px;padding:6px 12px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.chip.done{background:#0f9d3f;color:#fff;border-color:#0f9d3f}
+.sec{margin-bottom:12px}
+.shead{display:flex;align-items:center;gap:11px;background:var(--panel);border:1px solid var(--bd);border-radius:14px;padding:13px 15px;cursor:pointer;box-shadow:var(--sh);width:100%;text-align:start;color:var(--tx);font-size:inherit}
+.shead .no{flex:none;width:30px;height:30px;border-radius:9px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.shead .nm{flex:1;font-size:14px;font-weight:800}
+.shead .mt{font-size:11.5px;color:var(--faint)}
+.secavg{flex:none;min-width:40px;text-align:center;border-radius:9px;padding:3px 8px;font-size:12px;font-weight:900;display:none}
+.shead .cv{color:var(--faint);transition:.2s}.shead.open .cv{transform:rotate(180deg)}
+.sbody{display:none;padding:4px 2px}.sbody.open{display:block}
+.item{background:var(--panel);border:1px solid var(--bd);border-radius:14px;padding:14px 15px;margin-top:9px}
+.qrow{display:flex;gap:10px;justify-content:space-between;margin-bottom:12px}
+.qt{font-size:13.5px;line-height:1.9;font-weight:600}
+.wt{flex:none;font-size:11px;color:var(--faint);border:1px solid var(--bd);background:var(--p2);border-radius:99px;padding:2px 9px;height:fit-content;white-space:nowrap}
+.scale{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding-bottom:5px}
+.sb{border:1.5px solid var(--bd);border-radius:12px;padding:8px 0 7px;cursor:pointer;font-size:24px;font-weight:900;-webkit-text-stroke:.7px currentColor;background:var(--p2);color:var(--dim);transition:transform .1s,box-shadow .1s,border-color .15s}
+.sb:hover{border-color:var(--c)}
+.sb.sel{border-color:transparent;background:linear-gradient(180deg,var(--cl),var(--c) 55%,var(--cd));color:var(--tc);text-shadow:var(--ts);transform:translateY(-3px);box-shadow:0 5px 0 var(--cd),0 12px 16px -5px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 5px rgba(0,0,0,.2)}
+.sb small{display:block;font-size:10.5px;font-weight:900;-webkit-text-stroke:0;margin-top:1px}
+.sb:active{transform:translateY(1px)}
+.sticky{position:fixed;bottom:0;inset-inline:0;z-index:50;background:var(--panel);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -10px 24px -14px rgba(0,0,0,.3)}
+.sticky .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center}
+.main{border:0;border-radius:12px;padding:11px 20px;font-weight:800;font-size:13.5px;cursor:pointer;color:#fff;background:linear-gradient(180deg,#6aa9ff,#1d6fe8 55%,#0e48ad);box-shadow:0 4px 0 #0a3685,inset 0 2px 0 rgba(255,255,255,.5)}
+.main:active{transform:translateY(2px);box-shadow:0 2px 0 #0a3685}
+
+/* ---- dashboard ---- */
+.dtop{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.dtop .dsel{min-width:200px}
+.herocard{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.ringw{width:150px;height:150px;position:relative}
+.ringw svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringw .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ringw b{font-size:32px;font-weight:900;line-height:1}.ringw span{font-size:11px;color:var(--faint);margin-top:3px}
+.badge{display:inline-block;border-radius:12px;padding:6px 15px;font-size:13px;font-weight:900;margin-bottom:9px}
+.herocard h4{margin:0 0 6px;font-size:16px;font-weight:800}
+.herocard p{margin:0;font-size:13px;line-height:2;color:var(--dim)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--bd);border-radius:14px;padding:14px 15px;box-shadow:var(--sh);border-inline-start:5px solid var(--kc,var(--navy2))}
+.kpi span{display:block;font-size:11.5px;color:var(--faint);font-weight:700}
+.kpi b{display:block;font-size:24px;font-weight:900;margin:4px 0 2px}
+.kpi small{font-size:11.5px;color:var(--dim);line-height:1.6;display:block}
+.g2{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+@media(max-width:900px){.g2,.herocard{grid-template-columns:1fr}.herocard{justify-items:center;text-align:center}}
+.radar{width:100%;max-width:430px;display:block;margin:0 auto}
+.rb{cursor:pointer;outline:none}
+.rb:hover circle:first-child,.rb:focus circle:first-child{fill:var(--gold)}
+.rb:hover text,.rb:focus text{fill:#091a40}
+.rlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:6px 10px;font-size:11.5px;line-height:1.5}
+.ri{display:flex;gap:7px;align-items:center;padding:4px 6px;border-radius:8px;cursor:default}
+.ri:hover{background:var(--p2)}
+.ri b{flex:none;min-width:22px;height:22px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900}
+.donutw{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center}
+.donutw svg{width:170px;height:170px;transform:rotate(-90deg)}
+.lgd{display:flex;flex-direction:column;gap:8px;font-size:12.5px}
+.lgd div{display:flex;align-items:center;gap:9px}
+.lgd i{width:22px;height:22px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:900}
+.drow{display:grid;grid-template-columns:30px minmax(120px,230px) 1fr 52px;gap:10px;align-items:center;margin-bottom:11px;font-size:12.5px}
+.drow .nb{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:900}
+.drow .nm{font-weight:700;line-height:1.5}
+.dtrack{height:16px;border-radius:99px;background:var(--p2);border:1px solid var(--bd);overflow:hidden}
+.dtrack>div{height:100%;border-radius:99px}
+.drow .v{font-weight:900;text-align:center;border-radius:8px;padding:3px 0}
+.stack{display:flex;height:20px;border-radius:99px;overflow:hidden;border:1px solid var(--bd);background:var(--p2)}
+.stack>div{height:100%;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{font-size:11.5px;color:var(--faint);text-align:start;padding:8px 8px;border-bottom:2px solid var(--bd)}
+.tbl td{padding:10px 8px;border-bottom:1px solid var(--bd);vertical-align:middle;line-height:1.7}
+.tbl .sc{display:inline-block;min-width:44px;text-align:center;border-radius:8px;padding:3px 8px;font-weight:900}
+.tscroll{overflow-x:auto}
+.analysis p{font-size:13.5px;line-height:2.1;margin:0 0 10px;max-width:90ch}
+.analysis ul{margin:6px 0 0;padding-inline-start:20px;font-size:13.5px;line-height:2.1}
+.analysis .h{font-weight:800;margin:14px 0 6px;font-size:14px}
+.empty{text-align:center;color:var(--faint);padding:38px 10px;font-size:14px;line-height:2}
+.empty .big{font-size:36px;display:block}
+.bt th,.bt td{padding:9px 7px;text-align:center;border-bottom:1px solid var(--bd);font-size:12.5px}
+.bt tr.cur td{background:rgba(224,169,32,.2);font-weight:800}
+.rr{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--bd);background:var(--p2);border-radius:11px;margin-bottom:7px;font-size:13px}
+.rr .rn{flex:1;font-weight:700}
+
+/* ---- edit items, appearance menu ---- */
+.qa{display:flex;gap:6px;align-items:flex-start;flex:none}
+.ib{border:1px solid var(--bd);background:var(--p2);border-radius:9px;width:32px;height:30px;cursor:pointer;font-size:13px}
+.ib:hover{border-color:var(--gold)}
+.tag{font-size:10.5px;border-radius:99px;padding:2px 8px;background:rgba(224,169,32,.22);border:1px solid var(--gold);height:fit-content;white-space:nowrap}
+.addq{margin-top:10px;width:100%;border-style:dashed;padding:11px}
+.fld{width:100%;background:var(--p2);border:1px solid var(--bd);border-radius:11px;padding:10px 12px;font-family:inherit;font-size:14px;color:var(--tx)}
+.pcard label{display:block;font-size:12px;font-weight:800;margin:12px 0 5px}
+.pcard select{width:100%;background:var(--p2);border:1px solid var(--bd);border-radius:9px;padding:8px;color:var(--tx);font-family:inherit}
+.pcard input[type=range]{width:100%}
+.pcard.wide{width:330px;max-height:78vh;overflow:auto}
+.sw{display:flex;gap:9px;flex-wrap:wrap}
+.sw button{width:36px;height:36px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.sw button.on{border-color:var(--tx)}
+.crow{display:flex;gap:8px;align-items:center}
+.crow input[type=color]{width:48px;height:34px;border:1px solid var(--bd);border-radius:8px;padding:2px;background:var(--p2);cursor:pointer}
+body.fw-b .qt,body.fw-b .hero p,body.fw-b .mt,body.fw-b .drow .nm,body.fw-b .tbl td,body.fw-b .analysis p,body.fw-b .analysis li,body.fw-b .lgd,body.fw-b .kpi small,body.fw-b .herocard p,body.fw-b .bt td{font-weight:700}
+.radcard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr);gap:26px;align-items:center}
+.radcard .radar{max-width:640px}
+.radcard .rlg{grid-template-columns:1fr;gap:3px;font-size:13px}
+.radcard .ri{padding:5px 8px}
+@media(max-width:900px){.radcard{grid-template-columns:1fr}}
+/* ---- backup dialog, toast ---- */
+dialog{border:0;border-radius:20px;padding:0;max-width:560px;width:calc(100% - 28px);background:var(--panel);color:var(--tx);box-shadow:0 30px 70px -20px rgba(0,0,0,.7)}
+dialog::backdrop{background:rgba(5,10,30,.6);backdrop-filter:blur(3px)}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;border-radius:20px 20px 0 0}
+.dh b{font-size:15px}.dh button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:9px;width:32px;height:32px;cursor:pointer;font-size:16px}
+.db{padding:16px 20px 20px}
+.bk{border:1px solid var(--bd);background:var(--p2);border-radius:14px;padding:14px;margin-bottom:12px}
+.bk h5{margin:0 0 4px;font-size:13.5px}.bk p{margin:0 0 10px;font-size:12px;color:var(--dim);line-height:1.8}
+.snap{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed var(--bd);font-size:12.5px}
+.snap span{flex:1}
+.danger{color:#e04437;border-color:#e04437}
+.toast{position:fixed;inset-inline:0;bottom:90px;margin:auto;width:fit-content;max-width:90%;background:var(--navy);color:#fff;padding:11px 20px;border-radius:12px;font-size:13px;font-weight:700;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s;border-bottom:3px solid var(--gold)}
+.toast.show{opacity:1}.toast.bad{border-color:#e04437}
+footer.foot{text-align:center;color:var(--faint);font-size:11.5px;padding:10px 0 0}
+@media(max-width:700px){.drow{grid-template-columns:28px 1fr 46px}.drow .dtrack{grid-column:1/-1;order:5}.brand{width:100%}.tabs{width:100%}.tab{flex:1;padding:8px 6px}.pcard{inset-inline-end:auto;inset-inline-start:0}}
+@media print{header.top,.sticky,.dtop,.toast,.noprint{display:none!important}body{background:#fff}.card,.kpi{box-shadow:none;break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+
+/* ================= PMO welcome / landing page ================= */
+body.home-mode,body.guide-mode{background:#07152f}
+body.home-mode header.top,body.home-mode .wrap,body.home-mode .sticky,
+body.guide-mode header.top,body.guide-mode .wrap,body.guide-mode .sticky{display:none!important}
+.home-screen,.guide-screen{display:none}
+body.home-mode .home-screen{display:flex}
+body.guide-mode .guide-screen{display:block}
+.home-screen{min-height:100svh;position:relative;isolation:isolate;overflow:hidden;flex-direction:column;padding:24px clamp(18px,4vw,58px) 18px;color:#f6f8ff;background:
+ radial-gradient(ellipse at 78% 35%,rgba(28,105,163,.34),transparent 34%),
+ radial-gradient(ellipse at 10% 90%,rgba(10,129,132,.23),transparent 34%),
+ linear-gradient(128deg,#06132d 0%,#0a2145 48%,#102b50 100%)}
+.home-screen:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(rgba(151,190,225,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(151,190,225,.18) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(115deg,transparent 4%,#000 50%,transparent 100%)}
+.home-screen:after{content:"";position:absolute;z-index:-1;width:560px;height:560px;border:1px solid rgba(116,178,219,.13);border-radius:50%;left:-260px;top:10%;box-shadow:0 0 0 42px rgba(116,178,219,.025),0 0 0 92px rgba(116,178,219,.02),0 0 0 145px rgba(116,178,219,.015)}
+.home-container{width:min(1200px,100%);margin:0 auto;display:flex;flex-direction:column;flex:1}
+.home-topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:5px 0 22px;border-bottom:1px solid rgba(255,255,255,.12)}
+.home-brand{display:flex;align-items:center;gap:12px}
+.home-brand-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;color:#08203a;background:linear-gradient(145deg,#ffe6a1,#d4a63b);box-shadow:0 8px 24px rgba(214,170,74,.2);font-size:25px}
+.home-brand strong{display:block;font-size:14px;letter-spacing:.1px;font-weight:900}
+.home-brand small{display:block;color:#9db4d1;font-size:10px;letter-spacing:1.8px;margin-top:3px;direction:ltr;text-align:right}
+.home-top-note{display:flex;align-items:center;gap:9px;color:#b8c9df;font-size:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:9px 14px}
+.home-top-note i{width:7px;height:7px;border-radius:50%;background:#61d6bd;box-shadow:0 0 12px #61d6bd}
+.home-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(350px,.95fr);align-items:center;gap:34px;padding:clamp(28px,5vh,58px) 0 24px;direction:rtl;flex:1}
+.home-copy{position:relative;z-index:2;max-width:650px}
+.home-eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(218,184,109,.32);background:rgba(218,184,109,.09);color:#f0d69d;border-radius:99px;padding:8px 14px;font-size:11.5px;font-weight:700;margin-bottom:20px}
+.home-eyebrow span{width:7px;height:7px;border-radius:2px;background:#e7bd69;transform:rotate(45deg)}
+.home-copy h1{font-size:clamp(30px,4vw,52px);line-height:1.55;letter-spacing:-1.1px;font-weight:900;margin:0;color:#fff}
+.home-copy h1 em{font-style:normal;color:#eac878;white-space:nowrap}
+.home-copy p{max-width:590px;color:#b9c9df;font-size:14px;line-height:2.25;margin:14px 0 0}
+.home-highlights{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;margin-top:25px;color:#d2dfef;font-size:11.5px}
+.home-highlights span{display:inline-flex;align-items:center;gap:7px}
+.home-highlights b{color:#f2ce7b;font-size:14px}
+.maturity-visual{position:relative;min-height:330px;display:grid;place-items:center;isolation:isolate}
+.maturity-visual:before{content:"";position:absolute;width:min(88%,440px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(153,192,225,.19);box-shadow:0 0 0 28px rgba(153,192,225,.025),0 0 0 72px rgba(153,192,225,.018),inset 0 0 65px rgba(49,127,171,.1)}
+.maturity-visual:after{content:"";position:absolute;width:72%;height:50%;bottom:7%;border-radius:50%;background:rgba(12,144,151,.16);filter:blur(55px);z-index:-1}
+.maturity-visual svg{width:min(100%,510px);height:auto;overflow:visible;filter:drop-shadow(0 22px 35px rgba(0,0,0,.18))}
+.visual-caption{position:absolute;right:3%;top:7%;padding:10px 14px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(7,23,49,.72);backdrop-filter:blur(10px);color:#dbe8f6;font-size:10.5px;box-shadow:0 12px 30px rgba(0,0,0,.15)}
+.visual-caption strong{display:block;font-size:13px;color:#f0d28f;margin-bottom:3px}
+.home-menu{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 19px}
+.home-menu-card{appearance:none;position:relative;display:flex;align-items:center;gap:16px;width:100%;min-height:112px;padding:20px 22px;border-radius:18px;text-align:right;direction:rtl;cursor:pointer;color:#102341;border:1px solid rgba(255,255,255,.65);background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(237,244,251,.96));box-shadow:0 17px 38px rgba(0,0,0,.18);transition:transform .22s,box-shadow .22s,border-color .22s;font-family:inherit}
+.home-menu-card:hover{transform:translateY(-4px);box-shadow:0 24px 46px rgba(0,0,0,.25);border-color:#e7c777}
+.home-menu-card:focus-visible{outline:3px solid #f1ce78;outline-offset:4px}
+.home-menu-card.primary{background:linear-gradient(135deg,#fff9e9,#f2e3bd);border-color:rgba(239,205,126,.8)}
+.home-menu-icon{width:58px;height:58px;flex:none;border-radius:17px;display:grid;place-items:center;font-size:26px;color:#e8c477;background:#112b4e;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.home-menu-card:not(.primary) .home-menu-icon{background:#e7eef7;color:#173c66;box-shadow:inset 0 0 0 1px #d7e1ed}
+.home-menu-text{flex:1;min-width:0}
+.home-menu-text small{display:block;color:#718198;font-size:10px;font-weight:800;letter-spacing:.5px;margin-bottom:5px}
+.home-menu-text strong{display:block;color:#112744;font-size:16px;font-weight:900;line-height:1.7}
+.home-menu-text em{display:block;color:#697b93;font-size:11px;font-style:normal;line-height:1.8;margin-top:3px}
+.home-menu-arrow{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:rgba(17,39,68,.08);color:#19385d;font-size:19px;transition:transform .2s}
+.home-menu-card:hover .home-menu-arrow{transform:translateX(-4px)}
+.home-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:13px;border-top:1px solid rgba(255,255,255,.12);color:#849ab8;font-size:10.5px}
+.home-foot strong{color:#c4d2e4;font-weight:700}
+
+/* Embedded educational reel in the guide page */
+.guide-clip-card{margin:0 auto 26px;padding:20px;background:#fff;border:1px solid #dce4ed;border-radius:20px;box-shadow:0 12px 30px rgba(21,49,83,.09);text-align:center}
+.guide-clip-card h2{margin:0 0 7px;color:#173253;font-size:17px;font-weight:900}
+.guide-clip-card p{margin:0 auto 15px;max-width:680px;color:#647790;font-size:12px;line-height:2}
+.guide-clip-frame{display:block;width:100%;max-width:100%;aspect-ratio:16/9;height:auto;margin:0 auto;border:0;border-radius:18px;background:#02060f;box-shadow:0 18px 42px rgba(5,18,42,.24)}
+@media(max-width:700px){.guide-clip-card{padding:13px;border-radius:15px}.guide-clip-card h2{font-size:15px}.guide-clip-frame{width:100%;aspect-ratio:16/9;border-radius:13px}}
+
+/* Guide page */
+.guide-screen{min-height:100svh;padding:24px clamp(16px,4vw,52px) 40px;background:linear-gradient(135deg,#f2f5fa,#e8eef6 58%,#f7f8fb);color:#132747}
+.guide-container{width:min(1120px,100%);margin:0 auto}
+.guide-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
+.guide-brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:13px}
+.guide-brand i{width:38px;height:38px;display:grid;place-items:center;background:#102b4e;color:#edca7b;border-radius:12px;font-style:normal;font-size:19px}
+.guide-back{border:1px solid #d3dce8;background:#fff;color:#183453;border-radius:11px;padding:9px 14px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.guide-back:hover{border-color:#c99f43;background:#fffdf8}
+.guide-intro{padding:26px 30px;border-radius:20px;color:#fff;background:radial-gradient(circle at 10% 0%,rgba(60,139,173,.32),transparent 34%),linear-gradient(120deg,#081a38,#153b65);box-shadow:0 15px 35px rgba(18,43,76,.14);margin-bottom:23px}
+.guide-kicker{font-size:10px;color:#edce88;letter-spacing:1px;font-weight:800}
+.guide-intro h1{font-size:25px;line-height:1.7;margin:5px 0 6px;font-weight:900}
+.guide-intro p{font-size:12.5px;line-height:2.1;color:#c4d4e7;margin:0;max-width:850px}
+.guide-section-title{display:flex;align-items:center;gap:10px;margin:25px 0 13px;font-size:16px;font-weight:900;color:#173253}
+.guide-section-title:before{content:"";width:4px;height:22px;border-radius:9px;background:#d6aa4e}
+.guide-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.guide-level{display:flex;gap:13px;align-items:flex-start;padding:17px 16px;background:#fff;border:1px solid #dce4ed;border-radius:15px;box-shadow:0 6px 18px rgba(21,49,83,.045)}
+.guide-level-no{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:11px;font-size:18px;font-weight:900}
+.guide-level h3{font-size:12.5px;margin:1px 0 5px;font-weight:900;color:#183453}
+.guide-level p{font-size:11px;line-height:1.9;margin:0;color:#667991}
+.guide-level.lv0 .guide-level-no{background:#fde9e7;color:#c83c31}.guide-level.lv1 .guide-level-no{background:#fff6cc;color:#866900}.guide-level.lv2 .guide-level-no{background:#fff0e0;color:#b65c12}.guide-level.lv3 .guide-level-no{background:#edf8dc;color:#4e831a}.guide-level.lv4 .guide-level-no{background:#e2f5e8;color:#08783a}.guide-level.lv5 .guide-level-no{background:#e5efff;color:#205fc4}
+.guide-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.guide-step{padding:17px;background:#fff;border:1px solid #dce4ed;border-radius:14px}
+.guide-step b{display:block;color:#17385e;font-size:12px;margin-bottom:5px}
+.guide-step p{font-size:11px;line-height:1.9;color:#6a7b91;margin:0}
+.guide-bands{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.guide-band{padding:15px;border-radius:14px;background:#fff;border:1px solid #dce4ed;border-top:4px solid var(--band)}
+.guide-band strong{display:block;font-size:13px;color:#173253;margin-bottom:4px}
+.guide-band span{display:block;font-size:11px;color:#60738b;margin-bottom:8px}
+.guide-band p{font-size:10.5px;line-height:1.85;color:#657891;margin:0}
+.guide-note{margin-top:18px;padding:14px 17px;border-radius:13px;background:#fff8e8;border:1px solid #efdfb6;color:#6f5826;font-size:11.5px;line-height:2}
+.guide-actions{display:flex;justify-content:center;gap:10px;margin:24px 0 4px}
+.guide-primary{border:0;border-radius:12px;padding:12px 24px;background:linear-gradient(180deg,#214e79,#102d50);color:#fff;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer;box-shadow:0 4px 0 #0a1d35}
+.guide-primary:hover{filter:brightness(1.12)}
+.guide-secondary{border:1px solid #d2dce8;border-radius:12px;padding:11px 18px;background:#fff;color:#254463;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer}
+@media(max-width:900px){.home-hero{grid-template-columns:1fr 0.85fr;gap:14px}.home-copy h1{font-size:clamp(29px,4.2vw,42px)}.guide-levels{grid-template-columns:repeat(2,1fr)}.guide-bands{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.home-screen{padding:16px 16px 13px}.home-topbar{padding-bottom:15px}.home-top-note{display:none}.home-hero{grid-template-columns:1fr;gap:2px;padding:30px 0 18px}.home-copy{order:1}.maturity-visual{order:2;min-height:220px;margin-top:2px}.maturity-visual svg{width:min(82%,380px)}.visual-caption{right:2%;top:4%;font-size:9px}.home-copy h1{font-size:31px}.home-copy p{font-size:12.5px}.home-highlights{margin-top:16px;gap:9px 15px}.home-menu{grid-template-columns:1fr;gap:10px}.home-menu-card{min-height:94px;padding:15px 16px}.home-menu-icon{width:50px;height:50px}.home-menu-text strong{font-size:14px}.home-foot{align-items:flex-start;flex-direction:column;gap:5px}.guide-screen{padding:16px 13px 28px}.guide-intro{padding:20px 18px}.guide-intro h1{font-size:21px}.guide-levels,.guide-steps{grid-template-columns:1fr}.guide-bands{grid-template-columns:1fr 1fr}.guide-top{margin-bottom:17px}}
+@media(max-width:390px){.home-copy h1{font-size:27px}.home-menu-card{gap:11px}.home-menu-icon{width:46px;height:46px}.guide-bands{grid-template-columns:1fr}}
+
+
+
+/* ---- refined landing page: larger 3D maturity chart and prominent menu cards ---- */
+.home-container{width:min(1360px,100%)}
+.home-hero{grid-template-columns:minmax(0,.88fr) minmax(500px,1.12fr);gap:24px;padding:22px 0 16px}
+.home-copy{max-width:660px}
+.home-copy h1{font-size:clamp(32px,4.2vw,55px)}
+.maturity-visual{min-height:455px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0;padding:4px 0 0}
+.maturity-visual:before{width:min(94%,570px);top:8%;left:3%}
+.maturity-visual:after{width:82%;height:55%;bottom:4%}
+.maturity-visual svg{display:block;width:min(100%,690px);max-height:455px;height:auto;margin:0 auto;overflow:visible;filter:none}
+.visual-caption{position:relative;inset:auto;z-index:2;align-self:flex-start;display:flex;align-items:center;gap:9px;margin:0 4% -4px 0;padding:9px 14px;border:1px solid rgba(255,255,255,.17);border-radius:12px;background:rgba(7,23,49,.78);backdrop-filter:blur(10px);color:#e2edf8;font-size:11px;box-shadow:0 10px 24px rgba(0,0,0,.16)}
+.visual-caption strong{display:inline-block;margin:0;color:#f0d28f;font-size:12px;letter-spacing:.5px;direction:ltr}
+.home-menu{gap:18px;margin:0 0 20px}
+.home-menu-card{min-height:132px;padding:22px 24px;gap:18px;border-radius:20px;border-width:1.5px;box-shadow:0 19px 42px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.9)}
+.home-menu-card.primary{background:linear-gradient(145deg,#fff9e9 0%,#f0dfb2 100%);border-color:#e8c879;box-shadow:0 20px 44px rgba(0,0,0,.28),0 0 0 1px rgba(239,205,126,.18),inset 0 1px 0 #fff}
+.home-menu-card:not(.primary){background:linear-gradient(145deg,#f6fbff 0%,#dce9f7 100%);border-color:#a9c5e1;box-shadow:0 20px 44px rgba(0,0,0,.25),0 0 0 1px rgba(148,185,221,.16),inset 0 1px 0 #fff}
+.home-menu-icon{width:64px;height:64px;border-radius:18px;font-size:28px;box-shadow:0 5px 12px rgba(7,25,48,.18),inset 0 1px 0 rgba(255,255,255,.16)}
+.home-menu-card:not(.primary) .home-menu-icon{background:linear-gradient(145deg,#244f7b,#102c4d);color:#eaf4ff;box-shadow:0 5px 12px rgba(7,25,48,.2),inset 0 1px 0 rgba(255,255,255,.2)}
+.home-menu-text small{display:none!important}
+.home-menu-text strong{font-size:17px;line-height:1.7}
+.home-menu-text em{font-size:12px;line-height:1.9;margin-top:4px}
+.home-menu-arrow{width:36px;height:36px;font-size:21px}
+.pmo-level{opacity:0;transform:translateY(38px) scale(.94);transform-box:fill-box;transform-origin:50% 100%}
+.maturity-visual.animate-in .pmo-level{animation:pmo-level-enter .78s cubic-bezier(.2,.8,.2,1) var(--delay,0ms) forwards}
+.pmo-growth-line{stroke-dasharray:1;stroke-dashoffset:1;stroke-dasharray:650;stroke-dashoffset:650}
+.maturity-visual.animate-in .pmo-growth-line{animation:pmo-line-draw 1.15s ease-out .25s forwards}
+@keyframes pmo-level-enter{0%{opacity:0;transform:translateY(38px) scale(.94)}70%{opacity:1;transform:translateY(-4px) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pmo-line-draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.maturity-visual.animate-in .pmo-level,.maturity-visual.animate-in .pmo-growth-line{animation:none!important}.pmo-level{opacity:1;transform:none}}
+@media(max-width:1000px){.home-hero{grid-template-columns:minmax(0,.9fr) minmax(420px,1.1fr);gap:12px}.maturity-visual{min-height:390px}.maturity-visual svg{width:100%}}
+@media(max-width:700px){
+ .home-hero{grid-template-columns:1fr;gap:4px;padding:22px 0 16px}
+ .home-copy{order:1}
+ .maturity-visual{order:2;min-height:310px;margin-top:5px;padding-top:0}
+ .maturity-visual:before{width:90%;top:10%;left:5%}
+ .maturity-visual svg{width:min(100%,600px);max-height:none}
+ .visual-caption{margin:0 2% -2px 0;font-size:10px;padding:7px 11px}
+ .visual-caption strong{font-size:10.5px}
+ .home-menu{grid-template-columns:1fr;gap:11px;margin-bottom:16px}
+ .home-menu-card{min-height:106px;padding:15px 16px;gap:13px;border-radius:16px}
+ .home-menu-icon{width:52px;height:52px;border-radius:15px;font-size:24px}
+ .home-menu-text strong{font-size:14px}
+ .home-menu-text em{font-size:10.5px}
+ .home-foot{align-items:flex-start;flex-direction:column;gap:5px}
+}
+@media(max-width:390px){.maturity-visual{min-height:265px}.home-menu-card{gap:10px;padding:13px}.home-menu-icon{width:46px;height:46px}}
+
+/* ---- compact but unmistakably raised 3D home menu + clear SVG typography ---- */
+.home-menu{gap:14px;margin:0 0 17px}
+.home-menu-card{
+ min-height:96px;padding:13px 18px;gap:14px;border-radius:17px;border-width:1.5px;
+ transform:perspective(900px) rotateX(1.2deg) translateY(-1px);
+ transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.home-menu-card.primary{
+ background:linear-gradient(145deg,#fffdf5 0%,#f1dfad 100%);border-color:#f0d18a;
+ box-shadow:0 6px 0 #b88a30,0 17px 27px rgba(0,0,0,.32),inset 0 2px 0 #fff,inset 0 -3px 7px rgba(112,76,12,.13);
+}
+.home-menu-card:not(.primary){
+ background:linear-gradient(145deg,#fbfdff 0%,#d7e6f6 100%);border-color:#b9d1e8;
+ box-shadow:0 6px 0 #6688ad,0 17px 27px rgba(0,0,0,.3),inset 0 2px 0 #fff,inset 0 -3px 7px rgba(32,67,103,.13);
+}
+.home-menu-card:hover{transform:perspective(900px) rotateX(1.2deg) translateY(-4px)}
+.home-menu-card.primary:hover{box-shadow:0 9px 0 #b88a30,0 23px 34px rgba(0,0,0,.35),inset 0 2px 0 #fff}
+.home-menu-card:not(.primary):hover{box-shadow:0 9px 0 #6688ad,0 23px 34px rgba(0,0,0,.34),inset 0 2px 0 #fff}
+.home-menu-card:active{transform:perspective(900px) translateY(3px);box-shadow:0 2px 0 #8e6a2a,0 8px 14px rgba(0,0,0,.24)}
+.home-menu-icon{width:51px;height:51px;border-radius:15px;font-size:23px}
+.home-menu-text strong{font-size:15.5px;line-height:1.55}
+.home-menu-text em{font-size:11.2px;line-height:1.7;margin-top:3px}
+.home-menu-arrow{width:32px;height:32px;font-size:19px}
+.maturity-visual svg text{ text-rendering:geometricPrecision; }
+.organization-pointer{pointer-events:none}
+.organization-pointer text{filter:none!important;text-rendering:geometricPrecision;shape-rendering:auto}
+#orgTipTitle{font-size:13px;font-weight:900;letter-spacing:0}
+#orgTipDetail{font-size:10.5px;font-weight:800;letter-spacing:0}
+@media(max-width:700px){
+ .home-menu{gap:10px;margin-bottom:14px}
+ .home-menu-card{min-height:82px;padding:11px 14px;gap:11px;border-radius:15px}
+ .home-menu-icon{width:45px;height:45px;border-radius:13px;font-size:21px}
+ .home-menu-text strong{font-size:14px}
+ .home-menu-text em{font-size:10px;line-height:1.55}
+ .home-menu-arrow{width:29px;height:29px}
+}
+@media(max-width:390px){
+ .home-menu-card{min-height:78px;padding:10px 12px;gap:9px}
+ .home-menu-icon{width:42px;height:42px}
+ .home-menu-text strong{font-size:13px}
+ .home-menu-text em{font-size:9.5px}
+}
+
+
+/* ---- final landing-page refinements ---- */
+.visual-caption strong{display:none!important}
+.home-menu{grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 15px}
+.home-menu-card{width:100%;min-height:55px;padding:6px 15px;gap:12px;border-radius:15px}
+.home-menu-icon{width:38px;height:38px;border-radius:12px;font-size:20px}
+.home-menu-text strong{font-size:17px;line-height:1.35}
+.home-menu-text em{font-size:10.5px;line-height:1.4;margin-top:1px}
+.home-menu-arrow{width:27px;height:27px;font-size:17px}
+@media(max-width:700px){
+ .home-menu{gap:9px;margin-bottom:12px}
+ .home-menu-card{min-height:70px;padding:8px 12px;gap:10px;border-radius:13px}
+ .home-menu-icon{width:40px;height:40px;border-radius:12px;font-size:20px}
+ .home-menu-text strong{font-size:16px;line-height:1.45}
+ .home-menu-text em{font-size:10.5px;line-height:1.5}
+ .home-menu-arrow{width:27px;height:27px;font-size:17px}
+}
+@media(max-width:390px){
+ .home-menu-card{min-height:66px;padding:7px 10px;gap:8px}
+ .home-menu-icon{width:37px;height:37px;font-size:18px}
+ .home-menu-text strong{font-size:15px}
+ .home-menu-text em{font-size:9.8px}
+}
+
+/* Final requested proportions: full-width menu cards with a compact 70%-height profile. */
+.home-menu{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+.home-menu-card{width:100%;min-height:55px!important;padding:6px 15px!important;gap:12px!important}
+.home-menu-icon{width:38px;height:38px}
+.home-menu-text em{line-height:1.4}
+@media(max-width:700px){
+ .home-menu-card{min-height:58px!important;padding:7px 12px!important;gap:10px!important}
+ .home-menu-icon{width:36px;height:36px}
+ .home-menu-text strong{font-size:15px}
+ .home-menu-text em{font-size:9.8px;line-height:1.4}
+}
+@media(max-width:390px){
+ .home-menu-card{min-height:58px!important;padding:7px 10px!important}
+ .home-menu-icon{width:35px;height:35px}
+}
+
+
+
+/* Final requested menu proportions: 30% width and double height. */
+.home-menu{
+  grid-template-columns:repeat(2,minmax(0,30%))!important;
+  justify-content:center!important;
+  gap:clamp(14px,2.5vw,28px)!important;
+  margin:0 0 17px!important;
+}
+.home-menu-card{
+  width:100%!important;
+  min-height:110px!important;
+  padding:15px 14px!important;
+  gap:11px!important;
+  border-radius:17px;
+}
+.home-menu-icon{width:46px;height:46px;border-radius:14px;font-size:22px}
+.home-menu-text strong{font-size:16px;line-height:1.55}
+.home-menu-text em{font-size:10.5px;line-height:1.6}
+.home-menu-arrow{width:30px;height:30px;font-size:18px}
+@media(max-width:700px){
+  .home-menu{grid-template-columns:repeat(2,minmax(0,30%))!important;gap:12px!important}
+  .home-menu-card{min-height:110px!important;padding:12px 10px!important;gap:8px!important}
+  .home-menu-icon{width:40px;height:40px;font-size:20px}
+  .home-menu-text strong{font-size:14px;line-height:1.5}
+  .home-menu-text em{font-size:9.5px;line-height:1.5}
+}
+@media(max-width:480px){
+  .home-menu{grid-template-columns:minmax(0, min(82%, 340px))!important;justify-content:center!important;gap:12px!important}
+  .home-menu-card{min-height:116px!important;padding:13px 15px!important;gap:10px!important}
+  .home-menu-icon{width:44px;height:44px;font-size:21px}
+  .home-menu-text strong{font-size:15px}
+  .home-menu-text em{font-size:10px;line-height:1.55}
+}
+
+
+
+/* ---- homepage license information shortcut ---- */
+.home-license-trigger{display:none;position:fixed;right:clamp(14px,2.4vw,32px);bottom:clamp(14px,2.6vh,28px);z-index:75;align-items:center;gap:9px;border:1px solid rgba(255,224,153,.78);border-radius:14px;padding:11px 17px;background:linear-gradient(145deg,#fff0c4,#d6a743 58%,#9b6d18);color:#182b49;font-family:inherit;font-size:12.5px;font-weight:900;box-shadow:0 5px 0 #765314,0 13px 28px rgba(0,0,0,.32),inset 0 2px 0 rgba(255,255,255,.8);cursor:pointer;transition:transform .18s,box-shadow .18s}
+.home-license-trigger:hover{transform:translateY(-3px);box-shadow:0 8px 0 #765314,0 18px 34px rgba(0,0,0,.38),inset 0 2px 0 rgba(255,255,255,.85)}
+.home-license-trigger:active{transform:translateY(2px);box-shadow:0 2px 0 #765314,0 7px 16px rgba(0,0,0,.25)}
+body.home-mode .home-license-trigger{display:flex}
+#licenseInfoDialog{max-width:640px;width:calc(100% - 28px);padding:0;border:1px solid var(--bd);border-radius:20px;overflow:hidden;background:var(--panel);color:var(--tx);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#licenseInfoDialog::backdrop{background:rgba(3,10,28,.78);backdrop-filter:blur(5px)}
+.lic-info-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 19px;background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff}
+.lic-info-title{display:flex;align-items:center;gap:11px}.lic-info-title .lic-lock{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.13);font-size:21px}.lic-info-title strong{display:block;font-size:15px;font-weight:900}.lic-info-title small{display:block;font-size:10.5px;opacity:.78;margin-top:3px}
+.lic-info-close{width:32px;height:32px;border:0;border-radius:9px;background:rgba(255,255,255,.14);color:#fff;font-size:17px;cursor:pointer}
+.lic-info-body{padding:17px 19px 19px}
+#licenseInfoState{padding:10px 12px;border-radius:11px;margin-bottom:13px;font-size:12px;font-weight:800;line-height:1.9;background:var(--p2);border:1px solid var(--bd);color:var(--dim)}
+#licenseInfoState.good{background:#ecfdf3;border-color:#9be2bd;color:#087443}
+#licenseInfoState.warn{background:#fff7ed;border-color:#fdba74;color:#9a3412}
+#licenseInfoState.error{background:#fff2f0;border-color:#ffc9c2;color:#b42318}
+.lic-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.lic-info-item{min-width:0;background:var(--p2);border:1px solid var(--bd);border-radius:11px;padding:10px 12px}
+.lic-info-item span{display:block;color:var(--faint);font-size:10.5px;margin-bottom:4px}
+.lic-info-item strong{display:block;color:var(--tx);font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.lic-info-note{margin-top:10px;padding:10px 12px;border-radius:11px;background:rgba(224,169,32,.1);border:1px solid rgba(224,169,32,.35);font-size:11px;line-height:1.9;color:var(--dim)}
+.lic-info-actions{display:flex;justify-content:flex-start;gap:8px;flex-wrap:wrap;margin-top:14px}
+.lic-info-actions button{border:0;border-radius:10px;padding:10px 15px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+@media(max-width:520px){.home-license-trigger{right:12px;bottom:12px;padding:9px 13px;font-size:11.5px}.lic-info-grid{grid-template-columns:1fr}.lic-info-body{padding:14px}}
+
+/* ---- PMO license activation ---- */
+#licenseDialog{max-width:620px;width:calc(100% - 28px);padding:0;border:1px solid var(--bd);border-radius:20px;overflow:hidden;background:var(--panel);color:var(--tx);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#licenseDialog::backdrop{background:rgba(3,10,28,.78);backdrop-filter:blur(5px)}
+.lic-head{display:flex;align-items:center;gap:12px;padding:17px 20px;background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff}
+.lic-head .lic-lock{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.13);font-size:21px}
+.lic-head strong{display:block;font-size:15px;font-weight:900}.lic-head small{display:block;font-size:11px;opacity:.78;margin-top:3px}
+.lic-body{padding:18px 20px 20px}
+.lic-body>p{margin:0 0 13px;color:var(--dim);font-size:12.5px;line-height:2}
+.lic-label{display:block;font-size:12px;font-weight:800;margin:10px 0 6px}
+#licenseCodeInput{width:100%;min-height:112px;resize:vertical;direction:ltr;text-align:left;font:12px/1.7 Consolas,monospace;color:var(--tx);background:var(--p2);border:1px solid var(--bd);border-radius:11px;padding:11px}
+#licenseFileInput{width:100%;font:12px Tahoma,sans-serif;color:var(--dim);background:var(--p2);border:1px dashed var(--bd);border-radius:10px;padding:9px}
+.lic-hint{margin-top:7px;color:var(--faint);font-size:10.5px;line-height:1.8}
+#licenseStatus{min-height:22px;margin-top:10px;padding:8px 10px;border-radius:9px;font-size:11.5px;line-height:1.8;color:var(--dim);background:var(--p2);border:1px solid var(--bd)}
+#licenseStatus.error{color:#b42318;background:#fff2f0;border-color:#ffc9c2}
+#licenseStatus.good{color:#087443;background:#ecfdf3;border-color:#9be2bd}
+.lic-actions{display:flex;gap:9px;justify-content:flex-start;flex-wrap:wrap;margin-top:14px}
+.lic-actions button{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.lic-primary{background:linear-gradient(180deg,#6aa9ff,#1d6fe8 55%,#0e48ad);color:#fff;box-shadow:0 3px 0 #0a3685}
+.lic-secondary{background:var(--p2);color:var(--tx);border:1px solid var(--bd)!important}
+.lic-actions button:disabled{opacity:.55;cursor:wait}
+
+</style>
+</head>
+<body class="home-mode">
+
+<main class="home-screen" id="homeScreen" aria-label="صفحه نخست سامانه">
+ <div class="home-container">
+  <div class="home-topbar">
+   <div class="home-brand"><div class="home-brand-mark">◈</div><div><strong>سامانه ارزیابی بلوغ مدیریت پروژه</strong><small>PMO MATURITY ASSESSMENT</small></div></div>
+   <div class="home-top-note"><i></i> چارچوبی برای شناخت وضعیت موجود و ترسیم مسیر تعالی</div>
+  </div>
+  <section class="home-hero">
+   <div class="home-copy">
+    <h1>مدل ارزیابی<br><em>سطح بلوغ واحد PMO</em></h1>
+    <p>با ارزیابی نظام‌مند فرایندها، ساختارها و توانمندی‌های مدیریت پروژه، تصویری روشن از جایگاه فعلی واحد PMO به دست آورید و مسیر ارتقا به سطوح بالاتر بلوغ سازمانی را هدفمند طراحی کنید.</p>
+   </div>
+   <div class="maturity-visual animate-in">
+    <div class="visual-caption"><span>مسیر رشد و تعالی PMO</span></div>
+    <svg viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نمودار سه‌بعدی شش سطح بلوغ دفتر مدیریت پروژه">
+     <title>شش سطح بلوغ دفتر مدیریت پروژه</title>
+     <desc>شش پلهٔ سه‌بعدی رنگی از سطح صفر، فاقد سیستم، تا سطح پنج، بهینه و تعالی؛ هر پله با عنوان و رنگ جداگانه نمایش داده می‌شود.</desc>
+     <defs>
+      <linearGradient id="lv0Front" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff9b91"/><stop offset=".48" stop-color="#e04437"/><stop offset="1" stop-color="#a9231b"/></linearGradient>
+      <linearGradient id="lv0Top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd0ca"/><stop offset="1" stop-color="#f06b60"/></linearGradient>
+      <linearGradient id="lv1Front" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff28b"/><stop offset=".5" stop-color="#f7cf1b"/><stop offset="1" stop-color="#b88f05"/></linearGradient>
+      <linearGradient id="lv1Top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffbd0"/><stop offset="1" stop-color="#f8dc57"/></linearGradient>
+      <linearGradient id="lv2Front" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc17d"/><stop offset=".5" stop-color="#f58a1f"/><stop offset="1" stop-color="#b4570a"/></linearGradient>
+      <linearGradient id="lv2Top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0bd"/><stop offset="1" stop-color="#ffad5c"/></linearGradient>
+      <linearGradient id="lv3Front" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d4f69c"/><stop offset=".5" stop-color="#97d548"/><stop offset="1" stop-color="#5f9a1b"/></linearGradient>
+      <linearGradient id="lv3Top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#efffd0"/><stop offset="1" stop-color="#b5e875"/></linearGradient>
+      <linearGradient id="lv4Front" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#65e69a"/><stop offset=".5" stop-color="#0f9d3f"/><stop offset="1" stop-color="#07672a"/></linearGradient>
+      <linearGradient id="lv4Top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a7f5c2"/><stop offset="1" stop-color="#25b95b"/></linearGradient>
+      <linearGradient id="lv5Front" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8bc0ff"/><stop offset=".5" stop-color="#1d6fe8"/><stop offset="1" stop-color="#0e48ad"/></linearGradient>
+      <linearGradient id="lv5Top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d4e8ff"/><stop offset="1" stop-color="#5598f0"/></linearGradient>
+      <filter id="pmoShadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="11" stdDeviation="8" flood-color="#000" flood-opacity=".32"/></filter>
+      <filter id="pmoLineGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+     </defs>
+
+     <ellipse cx="366" cy="414" rx="322" ry="27" fill="#020b1a" opacity=".55"/>
+     <ellipse cx="366" cy="410" rx="300" ry="17" fill="#28627f" opacity=".19"/>
+     <g fill="none" stroke="#8dbdd0" opacity=".18">
+      <ellipse cx="365" cy="235" rx="315" ry="160" stroke-dasharray="3 9"/>
+      <ellipse cx="365" cy="235" rx="260" ry="132"/>
+      <path d="M45 390L365 430L685 390M365 32V430" stroke-dasharray="3 10"/>
+     </g>
+     <path d="M37 398L365 438L691 398" fill="none" stroke="#75b7d1" stroke-opacity=".38" stroke-width="2"/>
+
+     <path class="pmo-growth-line" d="M81 285L188 250L295 215L402 180L509 145L616 110" fill="none" stroke="#ffe4a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#pmoLineGlow)"/>
+
+     <g class="pmo-level lv0" style="--delay:0ms"><g filter="url(#pmoShadow)">
+      <path d="M124 285L138 273L138 378L124 390Z" fill="#8e211b"/>
+      <path d="M38 285L52 273L138 273L124 285Z" fill="url(#lv0Top)" stroke="#ffd0ca" stroke-opacity=".8"/>
+      <path d="M38 285H124V390H38Z" fill="url(#lv0Front)" stroke="#ffd0ca" stroke-opacity=".65"/>
+      <path d="M48 291H115" stroke="#fff" stroke-opacity=".34" stroke-width="2" stroke-linecap="round"/>
+      </g><text x="81" y="326" text-anchor="middle" fill="#fff" font-family="Vazirmatn,sans-serif" font-size="25" font-weight="900">۰</text>
+      <text x="81" y="367" text-anchor="middle" fill="#fff" font-family="Vazirmatn,sans-serif" font-size="13" font-weight="800" direction="rtl">فاقد سیستم</text>
+     </g>
+     <g class="pmo-level lv1" style="--delay:140ms"><g filter="url(#pmoShadow)">
+      <path d="M231 250L245 238L245 378L231 390Z" fill="#9f7900"/>
+      <path d="M145 250L159 238L245 238L231 250Z" fill="url(#lv1Top)" stroke="#fff7ba" stroke-opacity=".9"/>
+      <path d="M145 250H231V390H145Z" fill="url(#lv1Front)" stroke="#fff5a8" stroke-opacity=".75"/>
+      <path d="M155 256H222" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+      </g><text x="188" y="292" text-anchor="middle" fill="#4a3900" font-family="Vazirmatn,sans-serif" font-size="25" font-weight="900">۱</text>
+      <text x="188" y="353" text-anchor="middle" fill="#4a3900" font-family="Vazirmatn,sans-serif" font-size="12.5" font-weight="900" direction="rtl"><tspan x="188">ابتدایی</tspan><tspan x="188" dy="15">فردمحور</tspan></text>
+     </g>
+     <g class="pmo-level lv2" style="--delay:280ms"><g filter="url(#pmoShadow)">
+      <path d="M338 215L352 203L352 378L338 390Z" fill="#994807"/>
+      <path d="M252 215L266 203L352 203L338 215Z" fill="url(#lv2Top)" stroke="#ffe0bd" stroke-opacity=".9"/>
+      <path d="M252 215H338V390H252Z" fill="url(#lv2Front)" stroke="#ffd0a0" stroke-opacity=".7"/>
+      <path d="M262 221H329" stroke="#fff" stroke-opacity=".38" stroke-width="2" stroke-linecap="round"/>
+      </g><text x="295" y="258" text-anchor="middle" fill="#fff" font-family="Vazirmatn,sans-serif" font-size="25" font-weight="900">۲</text>
+      <text x="295" y="365" text-anchor="middle" fill="#fff" font-family="Vazirmatn,sans-serif" font-size="11.8" font-weight="800" direction="rtl">تکرارشونده</text>
+     </g>
+     <g class="pmo-level lv3" style="--delay:420ms"><g filter="url(#pmoShadow)">
+      <path d="M445 180L459 168L459 378L445 390Z" fill="#4d7e17"/>
+      <path d="M359 180L373 168L459 168L445 180Z" fill="url(#lv3Top)" stroke="#eaffc9" stroke-opacity=".9"/>
+      <path d="M359 180H445V390H359Z" fill="url(#lv3Front)" stroke="#d7f5a9" stroke-opacity=".75"/>
+      <path d="M369 186H436" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+      </g><text x="402" y="224" text-anchor="middle" fill="#25430b" font-family="Vazirmatn,sans-serif" font-size="25" font-weight="900">۳</text>
+      <text x="402" y="365" text-anchor="middle" fill="#25430b" font-family="Vazirmatn,sans-serif" font-size="12.5" font-weight="900" direction="rtl">تعریف‌شده</text>
+     </g>
+     <g class="pmo-level lv4" style="--delay:560ms"><g filter="url(#pmoShadow)">
+      <path d="M552 145L566 133L566 378L552 390Z" fill="#075c27"/>
+      <path d="M466 145L480 133L566 133L552 145Z" fill="url(#lv4Top)" stroke="#c2f8d4" stroke-opacity=".9"/>
+      <path d="M466 145H552V390H466Z" fill="url(#lv4Front)" stroke="#9cebb9" stroke-opacity=".75"/>
+      <path d="M476 151H543" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+      </g><text x="509" y="190" text-anchor="middle" fill="#fff" font-family="Vazirmatn,sans-serif" font-size="25" font-weight="900">۴</text>
+      <text x="509" y="365" text-anchor="middle" fill="#fff" font-family="Vazirmatn,sans-serif" font-size="12" font-weight="800" direction="rtl">مدیریت‌شده</text>
+     </g>
+     <g class="pmo-level lv5" style="--delay:700ms"><g filter="url(#pmoShadow)">
+      <path d="M659 110L673 98L673 378L659 390Z" fill="#0b3b91"/>
+      <path d="M573 110L587 98L673 98L659 110Z" fill="url(#lv5Top)" stroke="#d8eaff" stroke-opacity=".95"/>
+      <path d="M573 110H659V390H573Z" fill="url(#lv5Front)" stroke="#b9d8ff" stroke-opacity=".8"/>
+      <path d="M583 116H650" stroke="#fff" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/>
+      </g><text x="616" y="157" text-anchor="middle" fill="#fff" font-family="Vazirmatn,sans-serif" font-size="25" font-weight="900">۵</text>
+      <text x="616" y="365" text-anchor="middle" fill="#fff" font-family="Vazirmatn,sans-serif" font-size="12" font-weight="800" direction="rtl">بهینه / تعالی</text>
+     </g>
+
+     <g class="pmo-level-dots" fill="#fff2c7" stroke="#8f6723" stroke-width="1.5" filter="url(#pmoLineGlow)">
+      <circle cx="81" cy="285" r="5"/><circle cx="188" cy="250" r="5"/><circle cx="295" cy="215" r="5"/><circle cx="402" cy="180" r="5"/><circle cx="509" cy="145" r="5"/><circle cx="616" cy="110" r="6"/>
+     </g>
+
+     <!-- نشانگر متحرک جایگاه سازمان؛ متن توضیحی متناسب با سطح تغییر می‌کند -->
+     <g id="orgJourney" class="organization-pointer" transform="translate(81 285)" role="group" aria-label="جایگاه سازمان شما در مسیر بلوغ">
+      <g id="orgTipBox" transform="translate(49 0)">
+       <g>
+        <rect x="-112" y="-104" width="224" height="54" rx="11" fill="#071b38" stroke="#f1cd78" stroke-width="2"/>
+       </g>
+       <text id="orgTipTitle" x="0" y="-82" text-anchor="middle" fill="#ffffff" font-family="Vazirmatn,sans-serif" font-size="13" font-weight="900" direction="rtl">سطح ۰ · فاقد سیستم</text>
+       <text id="orgTipDetail" x="0" y="-62" text-anchor="middle" fill="#e7f0fc" font-family="Vazirmatn,sans-serif" font-size="10.5" font-weight="800" direction="rtl">رویکرد یا فرآیند مشخصی وجود ندارد</text>
+      </g>
+      <path d="M-8 -50L0 -42L8 -50Z" fill="#071b38" stroke="#f1cd78" stroke-width="1.5" stroke-linejoin="round"/>
+      <g filter="url(#pmoShadow)">
+       <rect x="-60" y="-40" width="120" height="28" rx="9" fill="#0b2546" stroke="#f1cd78" stroke-width="1.8"/>
+      </g>
+      <text x="0" y="-21" text-anchor="middle" fill="#ffffff" font-family="Vazirmatn,sans-serif" font-size="14" font-weight="900" direction="rtl">سازمان شما؟</text>
+      <path d="M0 -12V-8" fill="none" stroke="#ffe2a0" stroke-width="2.5" stroke-linecap="round"/
+      <circle cx="0" cy="0" r="7" fill="#fff2c7" stroke="#8f6723" stroke-width="2"/>
+      <animateTransform id="orgTravelMotion" attributeName="transform" type="translate"
+       values="81 285;81 285;188 250;188 250;295 215;295 215;402 180;402 180;509 145;509 145;616 110;616 110"
+       keyTimes="0;.1333;.1667;.30;.3333;.4667;.50;.6333;.6667;.80;.8333;1" dur="30s" begin="indefinite" repeatCount="indefinite"/>
+     </g>
+    </svg>
+   </div>
+  </section>
+  <nav class="home-menu" aria-label="منوی اصلی">
+   <button class="home-menu-card primary" type="button" onclick="openAssessment()">
+    <span class="home-menu-icon">▤</span>
+    <span class="home-menu-text"><strong>ارزیابی سطح بلوغ سازمانی</strong><em>ثبت ارزیابی، پاسخ به پرسش‌ها و مشاهده داشبورد مدیریتی</em></span>
+    <span class="home-menu-arrow">←</span>
+   </button>
+   <button class="home-menu-card" type="button" onclick="openGuide()">
+    <span class="home-menu-icon">▧</span>
+    <span class="home-menu-text"><strong>راهنمای مدل ارزیابی</strong><em>معرفی سطوح بلوغ، شیوه امتیازدهی و تفسیر نتیجه</em></span>
+    <span class="home-menu-arrow">←</span>
+   </button>
+  </nav>
+  <div class="home-foot"><span>ابزار ارزیابی بلوغ واحد مدیریت پروژه (PMO)</span><span>تهیه‌کننده: <strong>سید رضا علمدار</strong> · مدرس و مشاور PMO</span></div>
+ </div>
+</main>
+
+<button class="home-license-trigger" type="button" onclick="showPmoLicenseInfo()" aria-haspopup="dialog" aria-controls="licenseInfoDialog">
+ <span aria-hidden="true">🔐</span><span>کد لایسنس</span>
+</button>
+
+<section class="guide-screen" id="guideScreen" aria-label="راهنمای مدل ارزیابی">
+ <div class="guide-container">
+  <div class="guide-top"><div class="guide-brand"><i>◈</i> راهنمای مدل ارزیابی سطح بلوغ واحد PMO</div><button class="guide-back" type="button" onclick="goHome()">→ بازگشت به صفحه نخست</button></div>
+  <div class="guide-intro"><div class="guide-kicker">PMO MATURITY MODEL</div><h1>راهنمای مدل ارزیابی</h1><p>این مدل برای سنجش وضعیت بلوغ واحد PMO در حوزه‌های مختلف مدیریت پروژه طراحی شده است. ارزیاب با بررسی وضعیت واقعی سازمان، به پرسش‌ها امتیاز می‌دهد؛ سپس سامانه با در نظر گرفتن وزن هر پرسش، امتیاز کلی و وضعیت حوزه‌ها را محاسبه و نتیجه را در قالب داشبورد و پیشنهادهای بهبود نمایش می‌دهد.</p></div>
+
+  <section class="guide-clip-card" aria-label="کلیپ آموزشی مدل ارزیابی بلوغ PMO">
+   <h2>کلیپ آموزشی مدل ارزیابی بلوغ PMO</h2>
+   <p>برای مشاهدهٔ راهنمای تصویری، دکمهٔ «شروع پخش» را انتخاب کنید. امکان جابه‌جایی بین بخش‌ها و فعال یا غیرفعال کردن صدا نیز در همین کلیپ وجود دارد.</p>
+   <iframe class="guide-clip-frame" title="کلیپ آموزشی مدل ارزیابی بلوغ PMO" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fa&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;کلیپ آموزشی مدل ارزیابی بلوغ PMO&lt;/title&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&amp;display=swap&quot; rel=&quot;stylesheet&quot; media=&quot;print&quot; onload=&quot;this.media=&#x27;all&#x27;&quot;&gt;
+&lt;style&gt;
+:root{--navy:#071433;--blue:#1d6fe8;--red:#e04437;--yel:#f7cf1b;--org:#f58a1f;--lgr:#97d548;--grn:#0f9d3f;--gold:#f5c542;--pur:#7c4dff;--teal:#0aa5a8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#02060f;overflow:hidden;font-family:&#x27;IRANYekan&#x27;,&#x27;Iran Yekan&#x27;,&#x27;IRANYekanX&#x27;,&#x27;Vazirmatn&#x27;,&#x27;Tahoma&#x27;,sans-serif;color:#fff}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1920px;height:1080px;flex:none;position:relative;overflow:hidden;transform-origin:center;
+ background:radial-gradient(900px 700px at 85% 8%,#1a4fb8 0%,transparent 60%),radial-gradient(900px 800px at 10% 95%,#0a7a80 0%,transparent 55%),linear-gradient(170deg,#091a40,#071433 60%,#050d22)}
+#stage:before{content:&quot;&quot;;position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.04) 2px,transparent 2px);background-size:90px 90px;animation:drift 14s linear infinite}
+@keyframes drift{to{background-position:90px 90px}}
+#prog{position:absolute;top:34px;left:44px;right:44px;display:flex;gap:7px;z-index:20;direction:ltr}
+#prog i{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.2);overflow:hidden}
+#prog i b{display:block;height:100%;width:0;background:var(--gold)}
+#prog i.done b{width:100%}
+#prog i.on b{animation:fill linear forwards;animation-duration:var(--dur)}
+@keyframes fill{to{width:100%}}
+.sc{position:absolute;inset:0;display:block;animation:sin .5s ease both}
+.sc-content{position:absolute;left:0;top:0;width:178.58%;height:178.58%;transform:scale(.56);transform-origin:top left;display:flex;flex-direction:column;align-items:center;gap:34px;padding:130px 70px 90px}
+.sc.out{animation:sout .45s ease both}
+@keyframes sin{from{opacity:0;transform:scale(1.04)}}
+@keyframes sout{to{opacity:0;transform:scale(.96)}}
+.rv{opacity:0;transform:translateY(70px) scale(.9);transition:opacity .5s,transform .7s cubic-bezier(.2,1.5,.4,1)}
+.rv[data-a=r]{transform:translateX(260px)}.rv[data-a=l]{transform:translateX(-260px)}.rv[data-a=z]{transform:scale(.2) rotate(-25deg)}
+.rv.in{opacity:1;transform:none}
+h1{font-size:128px;font-weight:900;line-height:1.25;text-align:center;text-shadow:0 8px 40px rgba(29,111,232,.6)}
+h2{font-size:78px;font-weight:900;line-height:1.35;text-align:center;max-width:960px}
+.sub{font-size:54px;color:#cfe0ff;text-align:center;font-weight:700}
+.row{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+.bx{--c:var(--blue);background:var(--c);border-radius:40px;padding:28px 40px;font-size:50px;font-weight:800;line-height:1.55;box-shadow:0 18px 0 rgba(0,0,0,.22),0 30px 60px rgba(0,0,0,.35);border:4px solid rgba(255,255,255,.28);text-align:center}
+.bx.dk{color:#1b1b1b;border-color:rgba(0,0,0,.18)}
+.bx.w{width:100%;text-align:right}.bx small{display:block;font-size:38px;font-weight:600;opacity:.92}
+.bx b{font-weight:900}
+.logo{font-size:170px;width:300px;height:300px;border-radius:80px;background:linear-gradient(145deg,#1d6fe8,#0a7a80);display:grid;place-items:center;box-shadow:0 30px 80px rgba(29,111,232,.6);margin-top:140px}
+.ring{position:absolute;border-radius:50%;border:3px solid rgba(255,255,255,.14);animation:pulse 4s ease-in-out infinite}
+.r1{width:900px;height:900px;left:90px;top:200px}.r2{width:1300px;height:1300px;left:-110px;top:0;animation-delay:1.4s}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.4}}
+.arrow{font-size:80px;color:var(--gold);line-height:1}
+.col{display:flex;flex-direction:column;align-items:center;gap:26px;width:100%}
+.mock{width:100%;background:#fff;color:#14213d;border-radius:44px;padding:44px;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.mock h3{font-size:54px;font-weight:900;margin-bottom:26px}
+.inp{border:4px solid #1d6fe8;border-radius:26px;padding:26px 30px;font-size:54px;font-weight:700;min-height:110px;background:#f1f6ff}
+.cur:after{content:&quot;|&quot;;color:#1d6fe8;animation:bl .6s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.lv{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.lv div{border-radius:26px;padding:22px 16px;text-align:center;font-size:40px;font-weight:800;transition:transform .5s cubic-bezier(.2,1.6,.4,1),box-shadow .4s,opacity .4s;opacity:.55}
+.lv div.sel{opacity:1;transform:scale(1.07);box-shadow:0 0 0 10px var(--gold),0 20px 40px rgba(0,0,0,.3)}
+.bar{height:34px;border-radius:20px;background:#e5ebf6;overflow:hidden;margin-top:26px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1d6fe8,#0aa5a8);border-radius:20px;transition:width 2.2s cubic-bezier(.3,.8,.3,1)}
+.bar.in i{width:var(--w)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}
+.chip{--c:var(--blue);background:var(--c);border-radius:26px;padding:18px 22px;font-size:37px;font-weight:800;line-height:1.4;display:flex;gap:14px;align-items:center;border:3px solid rgba(255,255,255,.25)}
+.chip em{font-style:normal;background:rgba(255,255,255,.25);min-width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:34px}
+.lvrow{--c:#888;--w:60%;width:var(--w);align-self:flex-start;background:var(--c);border-radius:34px;padding:24px 34px;font-size:46px;font-weight:900;border:4px solid rgba(255,255,255,.3);box-shadow:0 14px 0 rgba(0,0,0,.2)}
+.lvrow.dk{color:#1b1b1b}.lvrow small{display:block;font-size:34px;font-weight:600}
+.lvrow.rv[data-a=r]{transform:translateX(700px)}
+svg text{font-family:inherit}
+.rad{width:960px;height:880px}
+.pl{stroke-dasharray:1;stroke-dashoffset:1;fill:rgba(245,197,66,0);transition:stroke-dashoffset 3.2s ease,fill 1s 2.6s}
+.pl.in{stroke-dashoffset:0;fill:rgba(245,197,66,.28)}
+.dot{opacity:0;transition:opacity .3s}.dot.in{opacity:1}
+.gauge{stroke-dasharray:0 100;transition:stroke-dasharray 2.4s cubic-bezier(.3,.8,.3,1)}.gauge.in{stroke-dasharray:var(--p) 100}
+.num{font-size:170px;font-weight:900;fill:#fff}
+.hbar{width:100%;display:flex;flex-direction:column;gap:8px}
+.hbar div{font-size:40px;font-weight:800}
+.hbar span{display:block;height:46px;border-radius:24px;width:0;background:linear-gradient(90deg,var(--c),#fff3);transition:width 1.6s cubic-bezier(.3,.8,.3,1)}
+.hbar.in span{width:var(--w)}
+.tick{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fff;color:var(--grn);font-size:46px;flex:none}
+.note{font-size:34px;color:#9fb6e6;font-weight:700;text-align:center}
+#ctl{position:fixed;left:14px;bottom:14px;z-index:50;display:flex;gap:8px;opacity:0;transition:.3s}
+body:hover #ctl,#ctl.show{opacity:.9}
+#ctl button{background:#ffffff22;border:1px solid #fff4;color:#fff;border-radius:12px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer}
+#ov{position:fixed;inset:0;z-index:100;background:#02060fe6;display:flex;flex-direction:column;gap:22px;align-items:center;justify-content:center;text-align:center;padding:20px}
+#ov h3{font-size:30px;font-weight:900}#ov p{color:#9fb6e6;font-size:17px;line-height:2;max-width:520px}
+#ov button{background:var(--gold);color:#111;border:0;border-radius:60px;padding:18px 54px;font:inherit;font-size:26px;font-weight:900;cursor:pointer;box-shadow:0 0 0 10px #f5c54233}
+@media(prefers-reduced-motion:reduce){#stage:before{animation:none}}
+
+.bx,.chip,.lvrow{position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 68%,#fff) 0%,var(--c) 45%,color-mix(in srgb,var(--c) 70%,#000) 100%);border:3px solid color-mix(in srgb,var(--c) 50%,#fff);box-shadow:inset 0 5px 0 rgba(255,255,255,.45),inset 0 -8px 0 rgba(0,0,0,.18),0 12px 0 color-mix(in srgb,var(--c) 45%,#000),0 30px 50px rgba(0,0,0,.45),0 0 36px color-mix(in srgb,var(--c) 55%,transparent);text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.bx.dk,.lvrow.dk{text-shadow:0 2px 0 rgba(255,255,255,.35)}
+.bx:before,.chip:before,.lvrow:before{content:&quot;&quot;;position:absolute;top:0;left:-60%;width:35%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:shine 3.8s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+.rv.in.bx,.rv.in.chip,.rv.in.lvrow{animation:flt 3.4s ease-in-out infinite}
+.rv.in.chip:nth-child(even),.rv.in.bx:nth-child(even){animation-delay:-1.6s}
+@keyframes flt{50%{translate:0 -7px}}
+.bx{padding:24px 38px}.chips{gap:24px 16px}
+.lvrow{font-size:40px;padding:18px 30px;line-height:1.4}.lvrow small{font-size:30px;line-height:1.35}
+.mock{background:linear-gradient(#fff,#e9f1ff);box-shadow:0 0 0 10px #1d6fe8,0 0 0 20px #7c4dff,0 22px 0 20px #4a2db3,0 50px 80px rgba(0,0,0,.5);margin-bottom:24px}
+.inp{background:linear-gradient(#fff,#dfeaff);box-shadow:inset 0 6px 0 rgba(0,0,0,.07),0 8px 0 #1553b0}
+.lbl{font-size:36px;font-weight:800;color:#3a4a73;margin:0 6px 10px}
+.lv div{box-shadow:inset 0 5px 0 rgba(255,255,255,.4),inset 0 -6px 0 rgba(0,0,0,.2),0 8px 0 rgba(0,0,0,.28)}
+.bar{height:40px;box-shadow:inset 0 5px 0 rgba(0,0,0,.12)}.bar i{box-shadow:inset 0 5px 0 rgba(255,255,255,.4)}
+.hbar span{box-shadow:inset 0 5px 0 rgba(255,255,255,.4),0 7px 0 rgba(0,0,0,.3)}
+.logo{box-shadow:inset 0 8px 0 rgba(255,255,255,.4),inset 0 -12px 0 rgba(0,0,0,.2),0 16px 0 #0b4c9e,0 40px 80px rgba(29,111,232,.7)}
+.note{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:50px;padding:10px 32px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+h1,h2{background:linear-gradient(180deg,#fff,#cfe3ff 60%,#8fd0ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 8px 24px rgba(29,111,232,.7))}
+h2:after{content:&quot;&quot;;display:block;width:260px;height:10px;margin:18px auto 0;border-radius:10px;background:linear-gradient(90deg,#f7cf1b,#f58a1f,#e04437)}
+#prog i b{box-shadow:0 0 14px var(--gold);background:linear-gradient(90deg,#f7cf1b,#f58a1f)}
+#fx{position:absolute;inset:0;z-index:15;pointer-events:none}
+#flash{position:absolute;inset:0;z-index:16;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.5),transparent 65%);opacity:0}
+#flash.on{animation:fl2 .6s ease-out}@keyframes fl2{from{opacity:1}to{opacity:0}}
+#stage:after{content:&quot;&quot;;position:absolute;inset:-20%;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.07) 50%,transparent 58%);animation:beam 9s linear infinite}
+@keyframes beam{from{transform:translateX(-60%)}to{transform:translateX(60%)}}
+
+.bx,.chip,.lvrow{box-shadow:inset 0 5px 0 rgba(255,255,255,.45),inset 0 -8px 0 rgba(0,0,0,.18),0 12px 0 color-mix(in srgb,var(--c) 45%,#000)}
+.mock{box-shadow:0 0 0 10px #1d6fe8,0 0 0 20px #7c4dff,0 22px 0 20px #4a2db3}
+.logo{box-shadow:inset 0 8px 0 rgba(255,255,255,.4),inset 0 -12px 0 rgba(0,0,0,.2),0 16px 0 #0b4c9e}
+.note{box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.lvrow{width:100%;max-width:940px;align-self:center;text-align:center;font-size:38px;padding:16px 28px}
+.lvrow small{font-size:28px}
+.sc:has(.lvrow) .sc-content{justify-content:center;gap:24px;padding:120px 70px 80px}
+
+.lvrow.rv[data-a=r].in{transform:none}
+.rv.in.bx,.rv.in.chip,.rv.in.lvrow{animation:none!important;translate:none}
+.bx:before,.chip:before,.lvrow:before{display:none}
+h1,h2{filter:none}
+@media(max-width:700px){
+ .sc-content{width:100%;height:100%;transform:none;padding:45px 34px 32px;gap:15px}
+ .sc:has(.lvrow) .sc-content{padding:28px 34px 24px;gap:10px}
+ h1{font-size:150px} h2{font-size:104px}
+ .sub{font-size:76px}
+ .logo{width:220px;height:220px;font-size:126px;margin-top:28px}
+ .bx{font-size:76px;padding:14px 20px}.bx small{font-size:54px}
+ .note{font-size:52px;padding:8px 20px}
+ .chips{gap:8px 10px}
+ .chip{font-size:52px;line-height:1.2;padding:8px 10px}
+ .chip em{min-width:48px;height:48px;font-size:28px}
+ .lvrow{font-size:62px;padding:11px 16px;line-height:1.25}
+ .lvrow small{font-size:46px}
+ .mock{padding:25px;border-radius:28px}.mock h3{font-size:70px}
+ .inp{font-size:62px;min-height:78px;padding:16px 20px}.lbl{font-size:48px}
+ .rad{width:100%;height:auto}
+ .hbar div{font-size:54px}.hbar span{height:30px}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id=&quot;wrap&quot;&gt;&lt;div id=&quot;stage&quot;&gt;&lt;div id=&quot;prog&quot;&gt;&lt;/div&gt;&lt;div id=&quot;sc&quot;&gt;&lt;/div&gt;&lt;canvas id=&quot;fx&quot; width=&quot;1920&quot; height=&quot;1080&quot;&gt;&lt;/canvas&gt;&lt;div id=&quot;flash&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div id=&quot;ctl&quot;&gt;&lt;button onclick=&quot;go(i-1)&quot;&gt;قبلی&lt;/button&gt;&lt;button onclick=&quot;go(i+1)&quot;&gt;بعدی&lt;/button&gt;&lt;button onclick=&quot;go(0)&quot;&gt;شروع مجدد (R)&lt;/button&gt;&lt;button id=&quot;mb&quot; onclick=&quot;mute()&quot;&gt;🔊 صدا (M)&lt;/button&gt;&lt;/div&gt;
+&lt;div id=&quot;ov&quot;&gt;&lt;h3&gt;🎬 کلیپ آموزشی مدل ارزیابی بلوغ PMO&lt;/h3&gt;
+&lt;p&gt;این کلیپ با افکت صوتی همراه است؛ لطفاً صدای دستگاه را روشن کنید.&lt;br&gt;برای ضبط ویدیو: صفحه را تمام‌صفحه کنید (F11) و با ابزار ضبط صفحه ضبط کنید. کلیدها: ← → جابه‌جایی، R شروع مجدد، M قطع/وصل صدا&lt;/p&gt;
+&lt;button onclick=&quot;startShow()&quot;&gt;▶ شروع پخش&lt;/button&gt;&lt;/div&gt;
+
+&lt;script&gt;
+const FD=&#x27;۰۱۲۳۴۵۶۷۸۹&#x27;,fa=n=&gt;String(n).replace(/\d/g,d=&gt;FD[d]).replace(&#x27;.&#x27;,&#x27;٫&#x27;);
+const HEX=[&#x27;#e04437&#x27;,&#x27;#f7cf1b&#x27;,&#x27;#f58a1f&#x27;,&#x27;#97d548&#x27;,&#x27;#0f9d3f&#x27;,&#x27;#1d6fe8&#x27;];
+const LV=[[&#x27;❌&#x27;,&#x27;فاقد سیستم&#x27;,&#x27;هیچ رویکرد یا فرآیند مشخصی وجود ندارد&#x27;],[&#x27;🌱&#x27;,&#x27;ابتدایی / فردمحور&#x27;,&#x27;فعالیت‌ها فردمحور و موردی انجام می‌شوند&#x27;],[&#x27;🔁&#x27;,&#x27;تکرارشونده&#x27;,&#x27;برخی روش‌ها تکرار می‌شوند اما استاندارد نیستند&#x27;],[&#x27;📋&#x27;,&#x27;تعریف‌شده&#x27;,&#x27;فرآیندها مستند و استاندارد شده‌اند&#x27;],[&#x27;📈&#x27;,&#x27;مدیریت‌شده&#x27;,&#x27;عملکرد با شاخص (KPI) پایش و کنترل می‌شود&#x27;],[&#x27;🏅&#x27;,&#x27;بهینه / تعالی&#x27;,&#x27;بهبود مستمر، داده‌محوری و الگوبرداری&#x27;]];
+const DOM=[&#x27;حاکمیت مدیریت پروژه&#x27;,&#x27;استراتژی و همسویی پروژه‌ها&#x27;,&#x27;مدیریت پورتفولیو و برنامه‌ها&#x27;,&#x27;روش‌شناسی مدیریت پروژه&#x27;,&#x27;مدیریت یکپارچه پروژه&#x27;,&#x27;مدیریت محدوده و WBS&#x27;,&#x27;برنامه‌ریزی و کنترل زمان&#x27;,&#x27;مدیریت هزینه و کنترل مالی&#x27;,&#x27;مدیریت ارزش کسب‌شده&#x27;,&#x27;مدیریت ریسک&#x27;,&#x27;مدیریت تغییرات&#x27;,&#x27;مدیریت منابع&#x27;,&#x27;مدیریت تأمین و قراردادها&#x27;,&#x27;مدیریت کیفیت&#x27;,&#x27;مدیریت ارتباطات و گزارش‌دهی&#x27;,&#x27;داشبورد و KPI&#x27;,&#x27;سیستم‌های اطلاعاتی و PMIS&#x27;,&#x27;مدیریت مستندات و دانش&#x27;,&#x27;مدیریت ذی‌نفعان&#x27;];
+const PAL=[&#x27;#1d6fe8&#x27;,&#x27;#0f9d3f&#x27;,&#x27;#7c4dff&#x27;,&#x27;#0aa5a8&#x27;,&#x27;#e04437&#x27;,&#x27;#f58a1f&#x27;];
+const B=(t,c,d,s=&#x27;pop&#x27;,x=&#x27;&#x27;,a=&#x27;&#x27;)=&gt;`&lt;div class=&quot;bx rv ${x}&quot; style=&quot;--c:${c}&quot; data-d=&quot;${d}&quot; data-s=&quot;${s}&quot; ${a?`data-a=&quot;${a}&quot;`:&#x27;&#x27;}&gt;${t}&lt;/div&gt;`;
+const H=t=&gt;`&lt;h2 class=&quot;rv&quot; data-d=&quot;150&quot; data-s=&quot;whoosh&quot;&gt;${t}&lt;/h2&gt;`;
+
+function radar(){const n=19,cx=480,cy=430,R=330,v=[3,2.5,3.5,3,3.5,3,4,3,2,2.5,3,3.5,2.5,3,4,3.5,2,3,2.5];
+ const P=(k,r)=&gt;[cx+r*Math.sin(2*Math.PI*k/n),cy-r*Math.cos(2*Math.PI*k/n)];
+ let g=&#x27;&#x27;;for(let r=1;r&lt;=5;r++)g+=`&lt;polygon points=&quot;${[...Array(n)].map((_,k)=&gt;P(k,R*r/5).join(&#x27;,&#x27;)).join(&#x27; &#x27;)}&quot; fill=&quot;none&quot; stroke=&quot;#ffffff30&quot; stroke-width=&quot;2&quot;/&gt;`;
+ for(let k=0;k&lt;n;k++){const[a,b]=P(k,R),[c,d]=P(k,R+38);g+=`&lt;line x1=&quot;${cx}&quot; y1=&quot;${cy}&quot; x2=&quot;${a}&quot; y2=&quot;${b}&quot; stroke=&quot;#ffffff22&quot; stroke-width=&quot;2&quot;/&gt;&lt;text x=&quot;${c}&quot; y=&quot;${d+10}&quot; text-anchor=&quot;middle&quot; font-size=&quot;28&quot; fill=&quot;#9fb6e6&quot; font-weight=&quot;700&quot;&gt;${fa(k+1)}&lt;/text&gt;`}
+ const pts=v.map((x,k)=&gt;P(k,R*x/5).join(&#x27;,&#x27;)).join(&#x27; &#x27;);
+ g+=`&lt;polygon class=&quot;pl&quot; data-d=&quot;1200&quot; data-s=&quot;sweep&quot; pathLength=&quot;1&quot; points=&quot;${pts}&quot; stroke=&quot;#f5c542&quot; stroke-width=&quot;7&quot; stroke-linejoin=&quot;round&quot;/&gt;`;
+ v.forEach((x,k)=&gt;{const[a,b]=P(k,R*x/5);g+=`&lt;circle class=&quot;dot&quot; data-d=&quot;${1300+k*150}&quot; data-s=&quot;tick&quot; cx=&quot;${a}&quot; cy=&quot;${b}&quot; r=&quot;11&quot; fill=&quot;#fff&quot;/&gt;`});
+ return`&lt;svg class=&quot;rad rv&quot; data-d=&quot;100&quot; data-s=&quot;whoosh&quot; viewBox=&quot;0 0 960 880&quot;&gt;${g}&lt;/svg&gt;`}
+
+const SC=[
+ {d:6200,h:()=&gt;`&lt;div class=&quot;ring r1&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ring r2&quot;&gt;&lt;/div&gt;&lt;div class=&quot;logo rv&quot; data-a=&quot;z&quot; data-d=&quot;200&quot; data-s=&quot;pop&quot;&gt;📊&lt;/div&gt;&lt;h1 class=&quot;rv&quot; data-d=&quot;900&quot; data-s=&quot;whoosh&quot;&gt;مدل ارزیابی&lt;br&gt;بلوغ PMO&lt;/h1&gt;&lt;div class=&quot;sub rv&quot; data-d=&quot;1700&quot; data-s=&quot;pop&quot;&gt;راهنمای شروع کار برای دانشجویان&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;${B(&#x27;۱۷۷ سؤال&#x27;,&#x27;#1d6fe8&#x27;,2500)}${B(&#x27;۱۹ حوزه&#x27;,&#x27;#0f9d3f&#x27;,2900)}${B(&#x27;۶ سطح بلوغ&#x27;,&#x27;#f58a1f&#x27;,3300)}&lt;/div&gt;&lt;div class=&quot;note rv&quot; data-d=&quot;4200&quot; data-s=&quot;chime&quot; style=&quot;margin-top:50px;font-size:42px&quot;&gt;کمتر از ۲ دقیقه تا شروعی حرفه‌ای ⏱&lt;/div&gt;`},
+ {d:7500,h:()=&gt;H(&#x27;قبل از شروع کار،&lt;br&gt;این چهار نکته را یاد بگیر&#x27;)+`&lt;div class=&quot;col&quot;&gt;${B(&#x27;🎯 هدف مدل چیست؟&#x27;,PAL[0],900,&#x27;pop&#x27;,&#x27;w&#x27;,&#x27;r&#x27;)}${B(&#x27;🧭 مسیر کار از کجا تا کجاست؟&#x27;,PAL[1],1700,&#x27;pop&#x27;,&#x27;w&#x27;,&#x27;r&#x27;)}${B(&#x27;📝 چک‌لیست را چطور پر کنم؟&#x27;,PAL[2],2500,&#x27;pop&#x27;,&#x27;w&#x27;,&#x27;r&#x27;)}${B(&#x27;🏆 نتیجه را چطور بخوانم؟&#x27;,PAL[5],3300,&#x27;pop&#x27;,&#x27;w&#x27;,&#x27;r&#x27;)}&lt;/div&gt;`},
+ {d:7500,h:()=&gt;H(&#x27;هدف مدل&#x27;)+`&lt;div class=&quot;sub rv&quot; data-d=&quot;700&quot; data-s=&quot;pop&quot;&gt;سازمان ما در مدیریت پروژه کجا ایستاده؟&lt;/div&gt;&lt;div class=&quot;col&quot; style=&quot;margin-top:20px&quot;&gt;${B(&#x27;۱  وضعیت موجود را بسنج&lt;small&gt;به ۱۷۷ سؤال صادقانه پاسخ بده&lt;/small&gt;&#x27;,PAL[0],1500,&#x27;pop&#x27;,&#x27;w&#x27;)}&lt;div class=&quot;arrow rv&quot; data-d=&quot;2300&quot; data-s=&quot;tick&quot;&gt;⬇&lt;/div&gt;${B(&#x27;۲  شکاف‌ها را ببین&lt;small&gt;ضعیف‌ترین حوزه‌ها مشخص می‌شوند&lt;/small&gt;&#x27;,PAL[3],2700,&#x27;pop&#x27;,&#x27;w&#x27;)}&lt;div class=&quot;arrow rv&quot; data-d=&quot;3500&quot; data-s=&quot;tick&quot;&gt;⬇&lt;/div&gt;${B(&#x27;۳  نوع PMO مناسب را انتخاب کن&lt;small&gt;پیشنهاد مدل بر اساس نمرهٔ نهایی&lt;/small&gt;&#x27;,PAL[5],3900,&#x27;chime&#x27;,&#x27;w&#x27;)}&lt;/div&gt;`},
+ {d:8500,h:()=&gt;H(&#x27;مسیر کار در مدل&#x27;)+`&lt;div class=&quot;sub rv&quot; data-d=&quot;600&quot; data-s=&quot;pop&quot;&gt;سه تب، سه گام&lt;/div&gt;&lt;div class=&quot;col&quot; style=&quot;margin-top:30px&quot;&gt;${B(&#x27;📝 ارزیابی&lt;small&gt;ثبت مشخصات و پاسخ به سؤال‌ها&lt;/small&gt;&#x27;,PAL[0],1300,&#x27;pop&#x27;,&#x27;w&#x27;,&#x27;r&#x27;)}&lt;div class=&quot;arrow rv&quot; data-d=&quot;2400&quot; data-s=&quot;whoosh&quot;&gt;⬇&lt;/div&gt;${B(&#x27;📈 داشبورد مدیریتی&lt;small&gt;نمودارها و تحلیل شاخص‌ها&lt;/small&gt;&#x27;,PAL[2],2900,&#x27;pop&#x27;,&#x27;w&#x27;,&#x27;r&#x27;)}&lt;div class=&quot;arrow rv&quot; data-d=&quot;4000&quot; data-s=&quot;whoosh&quot;&gt;⬇&lt;/div&gt;${B(&#x27;🎯 نتیجهٔ نهایی&lt;small&gt;نمرهٔ کل و تصمیم پیشنهادی&lt;/small&gt;&#x27;,PAL[4],4500,&#x27;chime&#x27;,&#x27;w&#x27;,&#x27;r&#x27;)}&lt;/div&gt;`},
+ {d:9500,h:()=&gt;H(&#x27;۱۹ حوزهٔ مدیریت پروژه&#x27;)+`&lt;div class=&quot;chips&quot;&gt;${DOM.map((t,k)=&gt;`&lt;div class=&quot;chip rv&quot; style=&quot;--c:${PAL[k%6]}&quot; data-d=&quot;${900+k*270}&quot; data-s=&quot;${k%2?&#x27;pop&#x27;:&#x27;tick&#x27;}&quot; data-a=&quot;${k%2?&#x27;l&#x27;:&#x27;r&#x27;}&quot;&gt;&lt;em&gt;${fa(k+1)}&lt;/em&gt;${t}&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`},
+ {d:11000,h:()=&gt;H(&#x27;۶ سطح بلوغ برای هر سؤال&#x27;)+`&lt;div class=&quot;sub rv&quot; data-d=&quot;500&quot; data-s=&quot;pop&quot; style=&quot;font-size:44px&quot;&gt;از صفر (هیچ) تا ۵ (تعالی)&lt;/div&gt;`+LV.map((l,k)=&gt;`&lt;div class=&quot;lvrow rv ${k==1||k==3?&#x27;dk&#x27;:&#x27;&#x27;}&quot; style=&quot;--c:${HEX[k]};--w:${84+k*3}%&quot; data-a=&quot;r&quot; data-d=&quot;${1100+k*1250}&quot; data-s=&quot;${k==5?&#x27;chime&#x27;:&#x27;sweep&#x27;}&quot;&gt;${l[0]} سطح ${fa(k)} · ${l[1]}&lt;small&gt;${l[2]}&lt;/small&gt;&lt;/div&gt;`).join(&#x27;&#x27;)},
+ {d:8200,h:()=&gt;H(&#x27;گام ۱: ثبت ارزیاب&#x27;)+`&lt;div class=&quot;mock rv&quot; data-d=&quot;700&quot; data-s=&quot;whoosh&quot;&gt;&lt;h3&gt;👤 مشخصات ارزیاب&lt;/h3&gt;&lt;div class=&quot;lbl&quot;&gt;نام ارزیاب&lt;/div&gt;&lt;div class=&quot;inp cur&quot; data-d=&quot;1700&quot; data-type=&quot;سید رضا علمدار&quot;&gt;&lt;/div&gt;&lt;div class=&quot;lbl&quot; style=&quot;margin-top:22px&quot;&gt;سمت&lt;/div&gt;&lt;div class=&quot;inp&quot; data-d=&quot;3300&quot; data-type=&quot;مشاور PMO&quot;&gt;&lt;/div&gt;&lt;/div&gt;`+B(&#x27;هر ارزیاب پروفایل جداگانه دارد&#x27;,PAL[1],4600)+B(&#x27;چند ارزیاب می‌توانند نتیجهٔ یک سازمان را بسازند&#x27;,PAL[3],5400)+`&lt;div class=&quot;note rv&quot; data-d=&quot;6400&quot; data-s=&quot;tick&quot;&gt;نمرهٔ نهایی از میانگین وزنی همهٔ ارزیاب‌ها محاسبه می‌شود&lt;/div&gt;`},
+ {d:11000,h:()=&gt;H(&#x27;گام ۲: پاسخ به سؤال‌ها&#x27;)+`&lt;div class=&quot;mock rv&quot; data-d=&quot;600&quot; data-s=&quot;whoosh&quot;&gt;&lt;h3&gt;آیا Critical Path تحلیل می‌شود؟&lt;/h3&gt;&lt;div class=&quot;lv&quot;&gt;${LV.map((l,k)=&gt;`&lt;div id=&quot;o${k}&quot; style=&quot;background:${HEX[k]};color:${k==1||k==3?&#x27;#1b1b1b&#x27;:&#x27;#fff&#x27;}&quot;&gt;${l[0]} ${fa(k)} · ${l[1]}&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;bar rv&quot; data-d=&quot;2800&quot; data-s=&quot;sweep&quot; style=&quot;--w:42%&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;justify-content:space-between;font-size:36px;font-weight:800;margin-top:12px&quot;&gt;&lt;span&gt;پیشرفت&lt;/span&gt;&lt;span&gt;۷۴ از ۱۷۷ سؤال&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;note rv&quot; data-d=&quot;2000&quot; data-s=&quot;tick&quot; data-sel=&quot;3&quot;&gt;گزینهٔ مناسب را انتخاب کن 👆&lt;/div&gt;`+B(&#x27;هر سؤال وزن ۲ تا ۵ دارد؛ سؤال‌های مهم‌تر اثر بیشتری دارند&#x27;,PAL[2],5200)+B(&#x27;پیشرفت ثبت می‌شود و نوار پیشرفت بالای صفحه را دنبال کن&#x27;,PAL[3],6400)},
+ {d:8000,h:()=&gt;H(&#x27;چطور درست پاسخ بدهیم؟&#x27;)+`&lt;div class=&quot;col&quot;&gt;${B(&#x27;✅ وضعیت واقعی امروز را بنویس،&lt;br&gt;نه آنچه قصد داری&#x27;,PAL[0],900,&#x27;pop&#x27;,&#x27;w&#x27;,&#x27;r&#x27;)}${B(&#x27;📎 برای هر پاسخ یک مدرک یا نمونه داشته باش&#x27;,PAL[3],2200,&#x27;pop&#x27;,&#x27;w&#x27;,&#x27;r&#x27;)}${B(&#x27;🧐 بین دو سطح مردد بودی؟&lt;br&gt;سطح پایین‌تر را انتخاب کن&#x27;,PAL[5],3500,&#x27;pop&#x27;,&#x27;w&#x27;,&#x27;r&#x27;)}${B(&#x27;🔢 همهٔ ۱۷۷ سؤال را کامل کن&#x27;,PAL[4],4800,&#x27;chime&#x27;,&#x27;w&#x27;,&#x27;r&#x27;)}&lt;/div&gt;`},
+ {d:10500,h:()=&gt;H(&#x27;داشبورد مدیریتی&#x27;)+radar()+`&lt;div class=&quot;note rv&quot; data-d=&quot;900&quot; style=&quot;margin-top:-30px&quot;&gt;نمونهٔ آموزشی – هر عدد یک حوزه است&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;${B(&#x27;🕸️ نمودار راداری ۱۹ حوزه&#x27;,PAL[2],5200,&#x27;pop&#x27;)}${B(&#x27;🍩 توزیع سطح پاسخ‌ها&#x27;,PAL[3],6200,&#x27;pop&#x27;)}${B(&#x27;🏆 رتبه‌بندی حوزه‌ها&#x27;,PAL[5],7200,&#x27;chime&#x27;)}&lt;/div&gt;`},
+ {d:9000,h:()=&gt;H(&#x27;۱۰ اولویت برتر بهبود&#x27;)+`&lt;div class=&quot;bx rv&quot; style=&quot;--c:${PAL[4]};font-size:56px&quot; data-d=&quot;700&quot; data-s=&quot;pop&quot;&gt;شکاف تا سطح ۵ × وزن سؤال&lt;/div&gt;&lt;div class=&quot;col&quot; style=&quot;gap:30px;margin-top:20px&quot;&gt;${[[&#x27;تحلیل تأخیر (Delay Analysis)&#x27;,92,&#x27;#e04437&#x27;],[&#x27;ثبت به‌موقع هزینهٔ واقعی&#x27;,80,&#x27;#f58a1f&#x27;],[&#x27;کنترل Scope Creep&#x27;,70,&#x27;#f7cf1b&#x27;],[&#x27;وجود کمیتهٔ کنترل تغییرات&#x27;,56,&#x27;#97d548&#x27;],[&#x27;به‌روزرسانی منظم برنامه&#x27;,42,&#x27;#0aa5a8&#x27;]].map((r,k)=&gt;`&lt;div class=&quot;hbar rv&quot; data-d=&quot;${1500+k*900}&quot; data-s=&quot;sweep&quot; style=&quot;--c:${r[2]};--w:${r[1]}%&quot;&gt;&lt;div&gt;${r[0]}&lt;/div&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;note rv&quot; data-d=&quot;6000&quot; data-s=&quot;chime&quot; style=&quot;margin-top:20px&quot;&gt;اول سراغ بالاترین نوار برو؛ بیشترین اثر را دارد 🎯&lt;/div&gt;`},
+ {d:9000,h:()=&gt;H(&#x27;نتیجهٔ نهایی&#x27;)+`&lt;svg class=&quot;rv&quot; data-d=&quot;500&quot; data-s=&quot;whoosh&quot; width=&quot;640&quot; height=&quot;640&quot; viewBox=&quot;0 0 520 520&quot; style=&quot;margin-top:20px&quot;&gt;&lt;circle cx=&quot;260&quot; cy=&quot;260&quot; r=&quot;210&quot; fill=&quot;none&quot; stroke=&quot;#ffffff22&quot; stroke-width=&quot;44&quot;/&gt;&lt;circle class=&quot;gauge&quot; data-d=&quot;1200&quot; data-s=&quot;sweep&quot; style=&quot;--p:64&quot; cx=&quot;260&quot; cy=&quot;260&quot; r=&quot;210&quot; fill=&quot;none&quot; stroke=&quot;#97d548&quot; stroke-width=&quot;44&quot; stroke-linecap=&quot;round&quot; pathLength=&quot;100&quot; transform=&quot;rotate(-90 260 260)&quot;/&gt;&lt;text class=&quot;num&quot; x=&quot;260&quot; y=&quot;285&quot; text-anchor=&quot;middle&quot; data-count=&quot;3.2&quot; data-d=&quot;1200&quot;&gt;۰&lt;/text&gt;&lt;text x=&quot;260&quot; y=&quot;350&quot; text-anchor=&quot;middle&quot; font-size=&quot;40&quot; fill=&quot;#9fb6e6&quot; font-weight=&quot;700&quot;&gt;از ۵&lt;/text&gt;&lt;/svg&gt;`+B(&#x27;📈 سطح: متوسط&#x27;,PAL[1],4200,&#x27;chime&#x27;)+`&lt;div class=&quot;sub rv&quot; data-d=&quot;5200&quot; data-s=&quot;pop&quot; style=&quot;font-size:46px&quot;&gt;نمرهٔ نهایی = میانگین وزنی&lt;br&gt;همهٔ ارزیاب‌ها روی همهٔ سؤال‌ها&lt;/div&gt;&lt;div class=&quot;note rv&quot; data-d=&quot;6200&quot;&gt;عدد نمونهٔ آموزشی است&lt;/div&gt;`},
+ {d:11500,h:()=&gt;H(&#x27;نمره چه تصمیمی پیشنهاد می‌کند؟&#x27;)+`&lt;div class=&quot;col&quot; style=&quot;gap:22px&quot;&gt;${[[&#x27;کمتر از ۱٫۲۵&#x27;,&#x27;📉 بسیار ضعیف&#x27;,&#x27;استقرار PMO کنترلی برای ایجاد حداقل چارچوب حاکمیتی&#x27;,0],[&#x27;۱٫۲۵ تا ۲٫۵&#x27;,&#x27;🌱 ابتدایی&#x27;,&#x27;استقرار PMO حمایتی برای شروع استانداردسازی فرآیندها&#x27;,2],[&#x27;۲٫۵ تا ۳٫۷۵&#x27;,&#x27;📈 متوسط&#x27;,&#x27;توسعهٔ PMO کنترلی با تمرکز بر پایش عملکرد و شاخص‌ها&#x27;,4],[&#x27;۳٫۷۵ و بالاتر&#x27;,&#x27;🎯 پیشرفته&#x27;,&#x27;حرکت به سمت EPMO سازمانی و سیاست‌گذاری کلان&#x27;,5]].map((b,k)=&gt;B(`&lt;b&gt;${b[0]} · ${b[1]}&lt;/b&gt;&lt;small&gt;${b[2]}&lt;/small&gt;`,HEX[b[3]],1000+k*1900,k==3?&#x27;chime&#x27;:&#x27;pop&#x27;,&#x27;w&#x27;+(b[3]==1?&#x27; dk&#x27;:&#x27;&#x27;),&#x27;l&#x27;)).join(&#x27;&#x27;)}&lt;/div&gt;`},
+ {d:7000,h:()=&gt;H(&#x27;تیم‌کاری و پشتیبان‌گیری&#x27;)+`&lt;div class=&quot;col&quot;&gt;${B(&#x27;💾 از اطلاعات فایل پشتیبان بگیر&lt;small&gt;دکمهٔ «پشتیبان و بازیابی» بالای صفحه&lt;/small&gt;&#x27;,PAL[0],1000,&#x27;pop&#x27;,&#x27;w&#x27;)}${B(&#x27;👥 نتیجهٔ هر ارزیاب را جدا نگه دار&lt;small&gt;داشبورد را برای هر نفر یا کل تیم ببین&lt;/small&gt;&#x27;,PAL[2],2400,&#x27;pop&#x27;,&#x27;w&#x27;)}${B(&#x27;🔄 هر وقت لازم شد بازیابی کن&lt;small&gt;فایل پشتیبان را دوباره وارد کن&lt;/small&gt;&#x27;,PAL[3],3800,&#x27;chime&#x27;,&#x27;w&#x27;)}&lt;/div&gt;`},
+ {d:8500,h:()=&gt;H(&#x27;مرور مسیر در یک نگاه&#x27;)+`&lt;div class=&quot;col&quot; style=&quot;gap:20px&quot;&gt;${[&#x27;ثبت مشخصات ارزیاب&#x27;,&#x27;پاسخ به ۱۷۷ سؤال در ۱۹ حوزه&#x27;,&#x27;دیدن داشبورد و اولویت‌های بهبود&#x27;,&#x27;خواندن نمرهٔ نهایی و نوع PMO پیشنهادی&#x27;,&#x27;پشتیبان‌گیری و بازیابی&#x27;].map((t,k)=&gt;`&lt;div class=&quot;bx w rv&quot; style=&quot;--c:${PAL[k]};display:flex;gap:22px;align-items:center&quot; data-d=&quot;${800+k*900}&quot; data-s=&quot;chime&quot; data-a=&quot;r&quot;&gt;&lt;span class=&quot;tick&quot;&gt;✓&lt;/span&gt;${t}&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`+`&lt;div class=&quot;bx rv&quot; style=&quot;--c:var(--gold);color:#1b1b1b;font-size:64px;margin-top:30px&quot; data-d=&quot;5600&quot; data-s=&quot;win&quot; data-a=&quot;z&quot;&gt;🚀 حالا مدل را باز کن و شروع کن&lt;/div&gt;`}
+];
+
+let AC,muted=false,i=-1,T=[],raf;
+function tone(f,t,d,ty=&#x27;sine&#x27;,v=.2,f2){if(!AC||muted)return;const n=AC.currentTime+t,o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.01);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(OUT);g.connect(REV);o.start(n);o.stop(n+d+.05)}
+function noise(d,f1,f2,v){if(!AC||muted)return;const n=AC.currentTime,b=AC.createBuffer(1,AC.sampleRate*d,AC.sampleRate),a=b.getChannelData(0);for(let k=0;k&lt;a.length;k++)a[k]=Math.random()*2-1;const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;fl.type=&#x27;bandpass&#x27;;fl.Q.value=1.2;fl.frequency.setValueAtTime(f1,n);fl.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+d*.4);g.gain.exponentialRampToValueAtTime(.0001,n+d);s.connect(fl);fl.connect(g);g.connect(OUT);g.connect(REV);s.start(n)}
+const SFX={pop:()=&gt;{tone(480,0,.14,&#x27;sine&#x27;,.25,900);tone(1900,.02,.07,&#x27;sine&#x27;,.07)},tick:()=&gt;tone(1500,0,.05,&#x27;square&#x27;,.04),whoosh:()=&gt;{noise(.55,300,3200,.3);tone(180,0,.5,&#x27;sine&#x27;,.1,700)},chime:()=&gt;{[[784,.2],[1175,.12],[1568,.08],[2349,.05]].forEach(([f,v],k)=&gt;tone(f,k*.07,.9-k*.1,&#x27;sine&#x27;,v))},sweep:()=&gt;{tone(220,0,.9,&#x27;triangle&#x27;,.12,1300);noise(.8,500,4000,.12)},win:()=&gt;{[523,659,784,1047,1319,1568].forEach((f,k)=&gt;{tone(f,k*.1,.7,&#x27;triangle&#x27;,.18);tone(f*2,k*.1,.5,&#x27;sine&#x27;,.06)});noise(1.2,2000,9000,.15);tone(130,0,.8,&#x27;sine&#x27;,.4,50)}};
+let OUT,REV,MUS,bar=0;
+function initAudio(){const c=AC.createDynamicsCompressor();c.connect(AC.destination);OUT=AC.createGain();OUT.gain.value=.9;OUT.connect(c);REV=AC.createConvolver();const L=AC.sampleRate*2.2,b=AC.createBuffer(2,L,AC.sampleRate);for(let h=0;h&lt;2;h++){const a=b.getChannelData(h);for(let k=0;k&lt;L;k++)a[k]=(Math.random()*2-1)*Math.pow(1-k/L,3)}REV.buffer=b;const rg=AC.createGain();rg.gain.value=.3;REV.connect(rg);rg.connect(c);MUS=AC.createGain();MUS.gain.value=.8;MUS.connect(OUT);MUS.connect(REV)}
+function mt(f,t,d,ty,v,f2){const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MUS);o.start(t);o.stop(t+d+.05)}
+const CH=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]];
+function music(){if(!AC||muted)return;const n=AC.currentTime+.05,ch=CH[bar++%4];
+ ch.forEach(f=&gt;[-6,6].forEach(dt=&gt;{const o=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();o.type=&#x27;sawtooth&#x27;;o.frequency.value=f;o.detune.value=dt;fl.type=&#x27;lowpass&#x27;;fl.frequency.value=900;g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(.02,n+.7);g.gain.linearRampToValueAtTime(.0001,n+2.7);o.connect(fl);fl.connect(g);g.connect(MUS);o.start(n);o.stop(n+2.8)}));
+ [0,1.2].forEach(x=&gt;mt(ch[0]/2,n+x,.6,&#x27;sine&#x27;,.12));
+ for(let k=0;k&lt;8;k++)mt(ch[k%3]*2,n+k*.3,.28,&#x27;triangle&#x27;,.04);
+ [0,.6,1.2,1.8].forEach(x=&gt;mt(120,n+x,.18,&#x27;sine&#x27;,.14,45))}
+const COL=[&#x27;#f5c542&#x27;,&#x27;#fff&#x27;,&#x27;#97d548&#x27;,&#x27;#1d6fe8&#x27;,&#x27;#e04437&#x27;,&#x27;#f58a1f&#x27;,&#x27;#7c4dff&#x27;];
+const cv=document.getElementById(&#x27;fx&#x27;),c2=cv.getContext(&#x27;2d&#x27;);let PT=[];const AM=[...Array(45)].map(()=&gt;({x:Math.random()*1920,y:Math.random()*1080,s:2+Math.random()*4,v:.4+Math.random()*1.2}));
+function addP(x,y,n,spd,cols,g,life,sz){for(let k=0;k&lt;n;k++){const a=Math.random()*6.283,s=spd*(.3+Math.random());PT.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-(g&gt;.2?spd:0),c:cols[k%cols.length],l:life*(.6+Math.random()*.6),g,s:sz*(.5+Math.random())})}}
+(function lp(){c2.clearRect(0,0,1920,1080);c2.globalAlpha=.35;c2.fillStyle=&#x27;#9fd0ff&#x27;;AM.forEach(p=&gt;{p.y-=p.v;if(p.y&lt;-10){p.y=1090;p.x=Math.random()*1920}c2.beginPath();c2.arc(p.x,p.y,p.s,0,6.283);c2.fill()});
+ PT=PT.filter(p=&gt;p.l&gt;0);PT.forEach(p=&gt;{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.l--;c2.globalAlpha=Math.min(1,p.l/25);c2.fillStyle=p.c;c2.beginPath();c2.arc(p.x,p.y,p.s,0,6.283);c2.fill()});requestAnimationFrame(lp)})();
+function fxAt(el,s){if(![&#x27;chime&#x27;,&#x27;win&#x27;,&#x27;pop&#x27;].includes(s))return;t(()=&gt;{const r=el.getBoundingClientRect(),q=document.getElementById(&#x27;stage&#x27;).getBoundingClientRect(),k=q.width/1920,w=r.width/k,x=(r.left+r.width/2-q.left)/k+(Math.random()&lt;.5?-1:1)*w*.45,y=(r.top+r.height/2-q.top)/k;
+ if(s==&#x27;win&#x27;){addP(350,850,70,22,COL,.4,110,9);addP(1570,850,70,22,COL,.4,110,9)}else if(s==&#x27;chime&#x27;)addP(x,y,24,9,COL.slice(0,3),.12,50,6);else addP(x,y,7,5,[&#x27;#fff&#x27;],.05,28,4)},520)}
+function mute(){muted=!muted;if(OUT)OUT.gain.value=muted?0:.9;document.getElementById(&#x27;mb&#x27;).textContent=muted?&#x27;🔇 بی‌صدا (M)&#x27;:&#x27;🔊 صدا (M)&#x27;}
+
+const P=document.getElementById(&#x27;prog&#x27;);P.innerHTML=SC.map(()=&gt;&#x27;&lt;i&gt;&lt;b&gt;&lt;/b&gt;&lt;/i&gt;&#x27;).join(&#x27;&#x27;);
+function t(f,ms){T.push(setTimeout(f,ms))}
+function go(n){if(n&lt;0)n=0;if(n&gt;=SC.length){return}
+ T.forEach(clearTimeout);T=[];cancelAnimationFrame(raf);{const f=document.getElementById(&#x27;flash&#x27;);f.classList.remove(&#x27;on&#x27;);void f.offsetWidth;f.classList.add(&#x27;on&#x27;);tone(110,0,.7,&#x27;sine&#x27;,.4,45);noise(.5,300,4000,.15)}const root=document.getElementById(&#x27;sc&#x27;);
+ [...root.children].forEach(c=&gt;{c.classList.add(&#x27;out&#x27;);setTimeout(()=&gt;c.remove(),450)});
+ i=n;[...P.children].forEach((e,k)=&gt;{e.className=k&lt;n?&#x27;done&#x27;:k==n?&#x27;on&#x27;:&#x27;&#x27;;if(k==n)e.style.setProperty(&#x27;--dur&#x27;,SC[n].d+&#x27;ms&#x27;)});
+ const s=document.createElement(&#x27;div&#x27;);s.className=&#x27;sc&#x27;;const content=document.createElement('div');content.className='sc-content';content.innerHTML=SC[n].h();s.appendChild(content);root.appendChild(s);
+ s.querySelectorAll(&#x27;[data-d]&#x27;).forEach(el=&gt;{t(()=&gt;{el.classList.add(&#x27;in&#x27;);const x=SFX[el.dataset.s];x&amp;&amp;x();fxAt(el,el.dataset.s);
+  if(el.dataset.type)typeIt(el,el.dataset.type);if(el.dataset.count)countUp(el,+el.dataset.count);if(el.dataset.sel)selOpt(3)},+el.dataset.d)});
+ t(()=&gt;go(n+1),SC[n].d)}
+function typeIt(el,txt){el.classList.add(&#x27;cur&#x27;);let k=0;const iv=setInterval(()=&gt;{el.textContent=txt.slice(0,++k);SFX.tick();if(k&gt;=txt.length){clearInterval(iv);el.classList.remove(&#x27;cur&#x27;)}},95)}
+function selOpt(k){setTimeout(()=&gt;{const e=document.getElementById(&#x27;o&#x27;+k);if(e){e.classList.add(&#x27;sel&#x27;);SFX.chime()}},700)}
+function countUp(el,v){const t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/2400);el.textContent=fa((v*(1-Math.pow(1-p,3))).toFixed(1));if(p&lt;1)raf=requestAnimationFrame(f)})(t0)}
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById(&#x27;stage&#x27;).style.transform=`scale(${k})`}
+addEventListener(&#x27;resize&#x27;,fit);fit();
+function startShow(){AC=new (window.AudioContext||window.webkitAudioContext)();AC.resume();initAudio();music();setInterval(music,2400);document.getElementById(&#x27;ov&#x27;).remove();go(0);const c=document.getElementById(&#x27;ctl&#x27;);c.classList.add(&#x27;show&#x27;);setTimeout(()=&gt;c.classList.remove(&#x27;show&#x27;),3500)}
+addEventListener(&#x27;keydown&#x27;,e=&gt;{if(!AC)return;if(e.key===&#x27;ArrowLeft&#x27;)go(i+1);if(e.key===&#x27;ArrowRight&#x27;)go(i-1);if(e.key===&#x27;r&#x27;||e.key===&#x27;R&#x27;)go(0);if(e.key===&#x27;m&#x27;||e.key===&#x27;M&#x27;)mute()});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" allow="autoplay; fullscreen" referrerpolicy="no-referrer"></iframe>
+  </section>
+
+  <h2 class="guide-section-title">مقیاس شش‌سطحی پاسخ به پرسش‌ها</h2>
+  <div class="guide-levels">
+   <article class="guide-level lv0"><div class="guide-level-no">۰</div><div><h3>فاقد سیستم</h3><p>هیچ رویکرد یا فرآیند مشخصی وجود ندارد.</p></div></article>
+   <article class="guide-level lv1"><div class="guide-level-no">۱</div><div><h3>ابتدایی / فردمحور</h3><p>فعالیت‌ها فردمحور و موردی انجام می‌شوند.</p></div></article>
+   <article class="guide-level lv2"><div class="guide-level-no">۲</div><div><h3>تکرارشونده</h3><p>برخی روش‌ها تکرار می‌شوند اما استاندارد نیستند.</p></div></article>
+   <article class="guide-level lv3"><div class="guide-level-no">۳</div><div><h3>تعریف‌شده</h3><p>فرآیندها مستند و استاندارد شده‌اند.</p></div></article>
+   <article class="guide-level lv4"><div class="guide-level-no">۴</div><div><h3>مدیریت‌شده</h3><p>عملکرد با شاخص (KPI) پایش و کنترل می‌شود.</p></div></article>
+   <article class="guide-level lv5"><div class="guide-level-no">۵</div><div><h3>بهینه / تعالی</h3><p>بهبود مستمر، داده‌محوری و الگوبرداری وجود دارد.</p></div></article>
+  </div>
+
+  <h2 class="guide-section-title">مراحل انجام ارزیابی</h2>
+  <div class="guide-steps">
+   <article class="guide-step"><b>۱. تعیین ارزیاب</b><p>نام یا نقش ارزیاب را ثبت کنید. امکان تعریف چند ارزیاب و تجمیع نتایج آن‌ها وجود دارد.</p></article>
+   <article class="guide-step"><b>۲. امتیازدهی به پرسش‌ها</b><p>برای هر پرسش، نزدیک‌ترین سطح به وضعیت واقعی سازمان را از صفر تا پنج انتخاب کنید. وزن هر پرسش در کنار آن نمایش داده می‌شود.</p></article>
+   <article class="guide-step"><b>۳. بررسی نتایج و اولویت‌ها</b><p>پس از ثبت پاسخ‌ها، داشبورد و نتیجه نهایی را بررسی کنید و حوزه‌ها و موضوعات نیازمند بهبود را در اولویت قرار دهید.</p></article>
+  </div>
+
+  <h2 class="guide-section-title">تفسیر امتیاز نهایی بلوغ</h2>
+  <div class="guide-bands">
+   <article class="guide-band" style="--band:#e04437"><strong>بسیار ضعیف</strong><span>کمتر از ۱٫۲۵</span><p>نیاز فوری به استقرار یک PMO کنترلی برای ایجاد حداقل چارچوب حاکمیتی.</p></article>
+   <article class="guide-band" style="--band:#f58a1f"><strong>ابتدایی</strong><span>۱٫۲۵ تا ۲٫۵</span><p>استقرار یک PMO حمایتی با تمرکز بر آغاز استانداردسازی فرآیندها.</p></article>
+   <article class="guide-band" style="--band:#97d548"><strong>متوسط</strong><span>۲٫۵ تا ۳٫۷۵</span><p>توسعه PMO کنترلی با تمرکز بر پایش عملکرد و شاخص‌های مدیریتی.</p></article>
+   <article class="guide-band" style="--band:#1d6fe8"><strong>پیشرفته</strong><span>۳٫۷۵ و بالاتر</span><p>حرکت به سمت EPMO سازمانی و ورود به سیاست‌گذاری کلان، مالی، اجرایی و نظارتی.</p></article>
+  </div>
+  <div class="guide-note"><strong>نکته مهم:</strong> امتیاز هر پرسش در وزن آن (از ۱ تا ۵) ضرب می‌شود و میانگین وزنی برای محاسبه امتیاز حوزه‌ها و امتیاز کلی به کار می‌رود. در صورت وجود چند ارزیاب، میانگین پاسخ‌های ثبت‌شده برای هر پرسش در محاسبات لحاظ می‌شود. نتیجه نهایی بر اساس چهار بازه بالا تفسیر خواهد شد.</div>
+  <div class="guide-actions"><button class="guide-primary" type="button" onclick="openAssessment()">شروع ارزیابی سطح بلوغ ←</button><button class="guide-secondary" type="button" onclick="goHome()">بازگشت به صفحه نخست</button></div>
+ </div>
+</section>
+
+
+<header class="top">
+ <div class="in">
+  <div class="brand"><div class="logo">📊</div><div><h1>ارزیابی بلوغ مدیریت پروژه (PMO)</h1><p id="hsub">۱۷۷ سؤال · ۱۹ حوزه مدیریت پروژه</p></div></div>
+  <nav class="tabs" aria-label="بخش‌های سامانه">
+   <button class="tab active" id="tab-score" onclick="setView('score')">📝 ارزیابی</button>
+   <button class="tab" id="tab-dash" onclick="setView('dash')">📈 داشبورد مدیریتی</button>
+   <button class="tab" id="tab-res" onclick="setView('res')">🎯 نتیجه نهایی</button>
+  </nav>
+  <div class="actions">
+   <button class="ibtn" onclick="goHome()">⌂ صفحه نخست</button>
+   <button class="ibtn" onclick="openBk()">💾 پشتیبان و بازیابی</button>
+   <div class="pmenu"><button class="ibtn" id="aBtn" onclick="toggleMenu(event,'aCard','aBtn')" aria-expanded="false">🎨 ظاهر و فونت ▾</button>
+    <div class="pcard wide" id="aCard">
+     <label for="uFont">نوع فونت</label><select id="uFont" onchange="uiSet()"><option value="Vazirmatn">وزیرمتن (پیش‌فرض)</option><option value="Noto Sans Arabic">Noto Sans Arabic</option><option value="Noto Naskh Arabic">نسخ (Noto Naskh)</option><option value="Cairo">Cairo</option><option value="Tahoma">Tahoma</option></select>
+     <label for="uSize">اندازهٔ فونت و صفحه: <span id="uSizeV"></span></label><input type="range" id="uSize" min="85" max="140" step="5" oninput="uiSet()">
+     <label for="uWeight">ضخامت متن</label><select id="uWeight" onchange="uiSet()"><option value="0">عادی</option><option value="1">پررنگ</option></select>
+     <label for="uMode">حالت صفحه</label><select id="uMode" onchange="uiSet()"><option value="auto">خودکار (مطابق دستگاه)</option><option value="light">روشن</option><option value="dark">تیره</option></select>
+     <label>طرح رنگی سامانه</label><div class="sw" id="uSw"></div>
+     <label for="uBg">رنگ پس‌زمینهٔ صفحه</label><div class="crow"><input type="color" id="uBg" value="#edf1f7" oninput="UI.bg=this.value;saveUI();applyUI()"><button class="sbtn" onclick="UI.bg='';saveUI();applyUI()">پیش‌فرض</button></div>
+     <label for="uHdr">رنگ هدر و دکمه‌ها</label><div class="crow"><input type="color" id="uHdr" value="#091a40" oninput="UI.hdr=this.value;saveUI();applyUI()"><button class="sbtn" onclick="UI.hdr='';saveUI();applyUI()">پیش‌فرض</button></div>
+     <button class="sbtn danger" style="margin-top:16px;width:100%" onclick="uiReset()">بازگشت به تنظیمات پیش‌فرض</button>
+    </div></div>
+   <div class="pmenu">
+    <button class="ibtn gold" id="pBtn" onclick="toggleMenu(event,'pCard','pBtn')" aria-expanded="false">👤 تهیه‌کننده ▾</button>
+    <div class="pcard" id="pCard">
+     <div class="who"><div class="pav"><img src="data:image/jpeg;base64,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" alt="سید رضا علمدار"></div><div><b>سید رضا علمدار</b><small>مدرس و مشاور PMO</small></div></div>
+     <a href="https://www.reza-alamdar.ir" target="_blank" rel="noopener">www.reza-alamdar.ir 🌐</a>
+     <a href="https://www.instagram.com/s_reza_alamdar" target="_blank" rel="noopener">instagram.com/s_reza_alamdar 📷</a>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="ribbon">تهیه‌کننده: سید رضا علمدار — مدرس و مشاور PMO</div>
+</header>
+
+<div class="wrap">
+
+<!-- ============ SCORING ============ -->
+<div class="view active" id="view-score">
+ <div class="hero"><h2>وضعیت موجود واحد PMO را ارزیابی کنید</h2>
+  <p>برای هر سؤال، سطح بلوغ فعلی سازمان را از ۰ تا ۵ انتخاب کنید. رنگ هر دکمه همان رنگ سطح آن در راهنمای زیر است. امتیاز هر سؤال با توجه به وزن آن در نمرهٔ نهایی اثر می‌گذارد و نمرات ارزیاب‌ها میانگین‌گیری می‌شود.</p></div>
+ <div class="tiles" id="tiles"></div>
+ <div class="card"><h3>👤 مشخصات ارزیاب</h3>
+  <div class="rbar">
+   <div class="avatar" id="avatar">؟</div>
+   <select id="raterSel" aria-label="انتخاب ارزیاب"></select>
+   <input type="text" id="raterName" placeholder="نام یا نقش شما (مثلاً: مدیر پروژه / کارفرما)" maxlength="60">
+   <button class="sbtn" onclick="newRater()">＋ ارزیاب جدید</button>
+   <button class="sbtn danger" onclick="delRater()">حذف</button>
+   <span class="pill" id="status">آماده</span>
+  </div></div>
+ <div class="card">
+  <div class="progress"><span class="ptxt" id="ptxt">۰ از ۱۷۷</span><div class="ptrack"><div id="pfill"></div></div></div>
+  <div class="chips" id="chips"></div></div>
+ <div id="sections"></div>
+</div>
+
+<!-- ============ DASHBOARD ============ -->
+<div class="view" id="view-dash">
+ <div class="hero"><h2>داشبورد مدیریتی بلوغ PMO</h2><p>تصویر یکپارچه از نمرهٔ کلی، تعادل حوزه‌ها، توزیع پاسخ‌ها و اولویت‌های بهبود.</p></div>
+ <div class="dtop"><label for="dashSel" style="font-size:13px;font-weight:700">منبع داده:</label><select class="dsel" id="dashSel" onchange="renderDash()"></select>
+  <button class="sbtn" onclick="window.print()">🖨️ چاپ / PDF</button></div>
+ <div class="card empty" id="dashEmpty"><span class="big">🗂️</span>هنوز امتیازی ثبت نشده است.<br>از تب «ارزیابی» چند سؤال را پاسخ دهید.</div>
+ <div id="dashBody" style="display:none"></div>
+</div>
+
+<!-- ============ RESULTS ============ -->
+<div class="view" id="view-res">
+ <div class="hero"><h2>نتیجه نهایی ارزیابی</h2><p>نمرهٔ نهایی از میانگین وزنی امتیاز همهٔ ارزیاب‌ها روی همهٔ سؤال‌ها محاسبه می‌شود و بر اساس جدول زیر، اقدام پیشنهادی مشخص می‌شود.</p></div>
+ <div class="card empty" id="resEmpty"><span class="big">🗂️</span>هنوز امتیازی ثبت نشده است.</div>
+ <div id="resBody" style="display:none"></div>
+</div>
+
+<footer class="foot">ابزار ارزیابی بلوغ PMO — تهیه‌کننده: سید رضا علمدار، مدرس و مشاور PMO</footer>
+</div>
+
+<div class="sticky" id="sticky"><div class="in">
+ <button class="main" onclick="persist(1);toast('امتیازها ثبت شد ✓')">ثبت امتیازها</button>
+ <span class="ptxt" id="sprog" style="flex:1">۰ از ۱۷۷ سؤال پاسخ داده شده</span>
+ <button class="sbtn" onclick="setView('dash')">📈 مشاهده داشبورد</button>
+</div></div>
+
+
+<dialog id="licenseDialog" aria-labelledby="licenseTitle">
+ <div class="lic-head"><div class="lic-lock">🔐</div><div><strong id="licenseTitle">فعال‌سازی لایسنس سامانه</strong><small>برای ورود به ارزیابی یا راهنمای مدل، کد معتبر لازم است</small></div></div>
+ <div class="lic-body">
+  <p>کد لایسنس را از تهیه‌کننده دریافت و در کادر زیر وارد کنید؛ یا فایل لایسنس با پسوند <b>.lic</b> را انتخاب کنید. پس از تأیید، ورود به بخش انتخاب‌شده انجام می‌شود و لایسنس معتبر روی همین مرورگر ذخیره خواهد شد.</p>
+  <label class="lic-label" for="licenseCodeInput">کد لایسنس</label>
+  <textarea id="licenseCodeInput" spellcheck="false" autocomplete="off" placeholder="PMS1. ..." aria-label="کد لایسنس"></textarea>
+  <label class="lic-label" for="licenseFileInput">یا انتخاب فایل لایسنس</label>
+  <input id="licenseFileInput" type="file" accept=".lic,.txt,text/plain" onchange="loadPmoLicenseFile(this)">
+  <div class="lic-hint">لایسنس تاریخ شروع و پایان و سقف کاربران/ارزیاب‌ها را کنترل می‌کند. در صورت اتمام اعتبار، کد تمدیدشده را وارد کنید.</div>
+  <div id="licenseStatus" role="status" aria-live="polite">منتظر دریافت کد لایسنس…</div>
+  <div class="lic-actions">
+   <button id="licenseActivateBtn" class="lic-primary" type="button" onclick="activatePmoLicense()">بررسی لایسنس و ورود</button>
+   <button class="lic-secondary" type="button" onclick="cancelPmoLicense()">انصراف</button>
+  </div>
+ </div>
+</dialog>
+
+<dialog id="licenseInfoDialog" aria-labelledby="licenseInfoTitle">
+ <div class="lic-info-head">
+  <div class="lic-info-title"><div class="lic-lock">🔐</div><div><strong id="licenseInfoTitle">مشخصات کد لایسنس</strong><small>وضعیت و جزئیات مجوز استفاده از سامانه</small></div></div>
+  <button class="lic-info-close" type="button" onclick="$('licenseInfoDialog').close()" aria-label="بستن">✕</button>
+ </div>
+ <div class="lic-info-body">
+  <div id="licenseInfoState" role="status" aria-live="polite">در حال بررسی لایسنس…</div>
+  <div id="licenseInfoDetails" class="lic-info-grid"></div>
+  <div id="licenseInfoNote" class="lic-info-note" style="display:none"></div>
+  <div class="lic-info-actions">
+   <button class="lic-primary" type="button" onclick="openPmoLicenseActivationFromInfo()">ثبت یا تمدید کد لایسنس</button>
+   <button class="lic-secondary" type="button" onclick="$('licenseInfoDialog').close()">بستن</button>
+  </div>
+ </div>
+</dialog>
+
+<dialog id="bk">
+ <div class="dh"><b>💾 پشتیبان‌گیری و بازیابی</b><button onclick="bk.close()" aria-label="بستن">✕</button></div>
+ <div class="db">
+  <div class="bk"><h5>۱. دریافت فایل پشتیبان</h5><p>همهٔ ارزیاب‌ها و امتیازها در یک فایل JSON ذخیره می‌شود. این فایل را نگه دارید یا برای همکاران بفرستید.</p><button class="main" onclick="downloadBackup()">⬇️ دانلود فایل پشتیبان</button></div>
+  <div class="bk"><h5>۲. بازیابی از فایل</h5><p>فایل پشتیبان قبلی را انتخاب کنید. می‌توانید آن را به داده‌های فعلی اضافه کنید یا همه چیز را جایگزین کنید.</p>
+   <input type="file" accept=".json,application/json" id="rfile" onchange="if(this.files[0])restoreFile(this.files[0]);this.value=''">
+   <div id="rchoice" style="display:none;margin-top:10px"><p id="rinfo" style="margin-bottom:8px"></p><button class="sbtn" onclick="applyRestore('merge')">افزودن به داده‌های فعلی</button> <button class="sbtn danger" onclick="applyRestore('replace')">جایگزینی کامل</button></div></div>
+  <div class="bk"><h5>۳. نسخه‌های خودکار</h5><p>سامانه هنگام ذخیره، خودکار از کار شما نسخه می‌گیرد (۶ نسخهٔ آخر روی همین مرورگر).</p><div id="snaps"></div></div>
+  <button class="sbtn danger" onclick="resetAll()">پاک‌سازی همه داده‌ها</button>
+ </div>
+</dialog>
+<dialog id="qd"><div class="dh"><b id="qTitle"></b><button onclick="$('qd').close()" aria-label="بستن">✕</button></div>
+ <div class="db"><label for="qText" style="font-size:12.5px;font-weight:800">متن موضوع / سؤال</label><textarea id="qText" rows="3" class="fld" maxlength="400"></textarea>
+ <label for="qW" style="font-size:12.5px;font-weight:800;display:block;margin-top:12px">وزن (اهمیت) از ۱ تا ۵</label>
+ <select id="qW" class="fld"><option value="1">۱ — کم</option><option value="2">۲</option><option value="3">۳ — متوسط</option><option value="4">۴</option><option value="5">۵ — بسیار مهم</option></select>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="main" onclick="saveQ()">ذخیره</button><button class="sbtn" id="qReset" onclick="resetQ()">بازگشت به متن اصلی</button><button class="sbtn danger" id="qDel" onclick="delQ()">حذف موضوع</button></div></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const BASE = [{"name": "حاکمیت مدیریت پروژه", "items": [{"id": 1, "text": "آیا چارچوب مشخصی برای حاکمیت پروژه‌ها وجود دارد؟", "weight": 2}, {"id": 2, "text": "آیا نقش و اختیار مدیریت پروژه مشخص است؟", "weight": 3}, {"id": 3, "text": "آیا نقش مدیریت ارشد در پروژه ها  مشخص است؟", "weight": 4}, {"id": 4, "text": "آیا کمیته راهبری پروژه‌ها وجود دارد؟", "weight": 4}, {"id": 5, "text": "آیا حدود اختیارات  کنترل پروژه و PMO مشخص است؟", "weight": 5}, {"id": 6, "text": "آیا روش های  تصمیم‌گیری پروژه تعریف شده‌اند؟", "weight": 2}, {"id": 7, "text": "آیا  Process  مشخص است؟", "weight": 3}, {"id": 8, "text": "آیا پروژه‌های بحرانی به‌صورت رسمی مدیریت  می‌شوند؟", "weight": 4}, {"id": 9, "text": "آیا تصمیمات مهم پروژه ثبت و پیگیری می‌شوند؟", "weight": 4}, {"id": 10, "text": "آیا فرایند  در تمام پروژه‌ها به شکل یکسان اجرا می‌شود؟", "weight": 5}]}, {"name": "استراتژی و همسویی پروژه‌ها", "items": [{"id": 11, "text": "آیا پروژه‌ها مستقیماً به اهداف استراتژیک سازمان متصل هستند؟", "weight": 2}, {"id": 12, "text": "آیا قبل از شروع پروژه Business Case  تهیه می‌شود؟", "weight": 3}, {"id": 13, "text": "آیا پروژه‌ها بر اساس اولویت سازمان رتبه‌بندی می‌شوند؟", "weight": 4}, {"id": 14, "text": "آیا پروژه‌های کم‌ارزش شناسایی می‌شوند؟", "weight": 4}, {"id": 15, "text": "آیا معیار مشخصی برای انتخاب پروژه وجود دارد؟", "weight": 5}, {"id": 16, "text": "آیا پروژه‌ها از نظر Strategic  ارزیابی می‌شوند؟", "weight": 2}, {"id": 17, "text": "آیا مزیت  پروژه‌ها تعریف می‌شود؟", "weight": 3}, {"id": 18, "text": "آیا تحقق مزیت  بعد از اجرای پروژه بررسی می‌شود؟", "weight": 4}, {"id": 19, "text": "آیا پروژه‌های خارج از استراتژی متوقف یا بازنگری می‌شوند؟", "weight": 4}, {"id": 20, "text": "آیا مدیریت ارشد دید یکپارچه‌ای از سرمایه‌گذاری‌های پروژه‌ای دارد؟", "weight": 5}]}, {"name": "مدیریت پورتفولیو و برنامه‌ها", "items": [{"id": 21, "text": "آیا فهرست جامع پروژه‌های سازمان وجود دارد؟", "weight": 2}, {"id": 22, "text": "آیا پروژه‌ها در قالب Portfolio  مدیریت می‌شوند؟", "weight": 3}, {"id": 23, "text": "آیا اولویت پروژه‌ها مشخص است؟", "weight": 4}, {"id": 24, "text": "آیا منابع بین پروژه‌ها بهینه تخصیص داده می‌شوند؟", "weight": 4}, {"id": 25, "text": "آیا وابستگی بین پروژه‌ها شناسایی می‌شود؟", "weight": 5}, {"id": 26, "text": "آیا ظرفیت سازمان برای پذیرش پروژه جدید بررسی می‌شود؟", "weight": 2}, {"id": 27, "text": "آیا پروژه‌های موازی و تکراری شناسایی می‌شوند؟", "weight": 3}, {"id": 28, "text": "آیا Portfolio Dashboard  وجود دارد؟", "weight": 4}, {"id": 29, "text": "آیا پروژه‌های بحرانی در سطح Portfolio  مدیریت می‌شوند؟", "weight": 4}, {"id": 30, "text": "آیا تصمیم‌گیری برای ادامه، توقف یا تغییر پروژه‌ها انجام می‌شود؟", "weight": 5}]}, {"name": "روش‌شناسی مدیریت پروژه", "items": [{"id": 31, "text": "آیا سازمان Methodology مشخصی برای مدیریت پروژه دارد؟", "weight": 2}, {"id": 32, "text": "آیا Lifecycle پروژه‌ها تعریف شده است؟", "weight": 3}, {"id": 33, "text": "آیا فرآیند Initiation  مشخص است؟", "weight": 4}, {"id": 34, "text": "آیا فرآیند Planning  استاندارد است؟", "weight": 4}, {"id": 35, "text": "آیا فرآیند Execution  تعریف شده است؟", "weight": 5}, {"id": 36, "text": "آیا فرآیند Monitoring & Controlling  استاندارد است؟", "weight": 2}, {"id": 37, "text": "آیا فرآیند Closure  مشخص است؟", "weight": 3}, {"id": 38, "text": "آیا Templates  استاندارد وجود دارد؟", "weight": 4}, {"id": 39, "text": "آیا Methodology  متناسب با نوع پروژه Tailor  می‌شود؟", "weight": 4}, {"id": 40, "text": "آیا اجرای Methodology  ممیزی می‌شود؟", "weight": 5}]}, {"name": "مدیریت یکپارچه پروژه", "items": [{"id": 41, "text": "آیا Project Charter  برای پروژه‌ها وجود دارد؟", "weight": 2}, {"id": 42, "text": "آیا اهداف پروژه شفاف هستند؟", "weight": 3}, {"id": 43, "text": "آیا Scope، Schedule و Cost یکپارچه هستند؟", "weight": 4}, {"id": 44, "text": "آیا Baseline  رسمی وجود دارد؟", "weight": 4}, {"id": 45, "text": "آیا تغییرات Baseline  کنترل می‌شوند؟", "weight": 2}, {"id": 46, "text": "آیا Change Control Board  وجود دارد؟", "weight": 3}, {"id": 47, "text": "آیا تصمیمات و تغییرات مستندسازی می‌شوند؟", "weight": 4}, {"id": 48, "text": "آیا اطلاعات پروژه بین واحدها یکپارچه است؟", "weight": 4}, {"id": 49, "text": "آیا وضعیت کلی پروژه به‌صورت یکپارچه قابل مشاهده است؟", "weight": 2}, {"id": 50, "text": "آیا مدیر پروژه تصویر کاملی از وضعیت پروژه دارد؟", "weight": 3}]}, {"name": "مدیریت محدوده و WBS", "items": [{"id": 51, "text": "آیا Scope  پروژه قبل از اجرا به‌صورت رسمی تعریف می‌شود؟", "weight": 4}, {"id": 52, "text": "آیا WBS  استاندارد تهیه می‌شود؟", "weight": 4}, {"id": 53, "text": "آیا WBS  تا سطح مناسب تفصیلی می‌شود؟", "weight": 2}, {"id": 54, "text": "آیا WBS Dictionary  وجود دارد؟", "weight": 3}, {"id": 55, "text": "آیا محدوده پروژه با قرارداد تطبیق داده می‌شود؟", "weight": 4}, {"id": 56, "text": "آیا تغییرات Scope  کنترل می‌شوند؟", "weight": 4}, {"id": 57, "text": "آیا Scope Creep  پایش می‌شود؟", "weight": 2}, {"id": 58, "text": "آیا ارتباط  WBS با برنامه زمان‌بندی وجود دارد؟", "weight": 3}, {"id": 59, "text": "آیا ارتباط WBS  با Cost Code  وجود دارد؟", "weight": 4}, {"id": 60, "text": "آیا تحویل‌دادنی‌ها به‌صورت شفاف تعریف شده‌اند؟", "weight": 4}]}, {"name": "برنامه‌ریزی و کنترل زمان", "items": [{"id": 61, "text": "آیا برنامه زمان‌بندی استاندارد تهیه می‌شود؟", "weight": 5}, {"id": 62, "text": "آیا برنامه مبنا Baseline  دارد؟", "weight": 2}, {"id": 63, "text": "آیا برنامه به WBS  متصل است؟", "weight": 3}, {"id": 64, "text": "آیا فعالیت‌ها دارای Logic  مناسب هستند؟", "weight": 4}, {"id": 65, "text": "آیا Critical Path  تحلیل می‌شود؟", "weight": 4}, {"id": 66, "text": "آیا Calendar ها استاندارد هستند؟", "weight": 5}, {"id": 67, "text": "آیا برنامه به‌صورت منظم Update  می‌شود؟", "weight": 2}, {"id": 68, "text": "آیا Progress  واقعی قابل اتکاست؟", "weight": 3}, {"id": 69, "text": "آیا Delay Analysis  انجام می‌شود؟", "weight": 4}, {"id": 70, "text": "آیا Forecast Completion Date  محاسبه می‌شود؟", "weight": 4}, {"id": 71, "text": "آیا Lookahead Schedule  وجود دارد؟", "weight": 5}, {"id": 72, "text": "آیا برنامه‌های کوتاه‌مدت با برنامه Master  هماهنگ هستند؟", "weight": 2}]}, {"name": "مدیریت هزینه و کنترل مالی پروژه", "items": [{"id": 73, "text": "آیا Budget  پروژه قبل از اجرا مشخص است؟", "weight": 3}, {"id": 74, "text": "آیا Cost Breakdown Structure  وجود دارد؟", "weight": 4}, {"id": 75, "text": "آیا هزینه‌ها با WBS  ارتباط دارند؟", "weight": 4}, {"id": 76, "text": "آیا Actual Cost  به‌موقع ثبت می‌شود؟", "weight": 2}, {"id": 77, "text": "آیا  Commitmentها ثبت می‌شوند؟", "weight": 3}, {"id": 78, "text": "آیا  Cash Flow  پروژه تهیه می‌شود؟", "weight": 4}, {"id": 79, "text": "آیا Cost Forecast  انجام می‌شود؟", "weight": 4}, {"id": 80, "text": "آیا EAC  محاسبه می‌شود؟", "weight": 2}, {"id": 81, "text": "آیا انحراف هزینه تحلیل می‌شود؟", "weight": 3}, {"id": 82, "text": "آیا ارتباط برنامه و هزینه برقرار است؟", "weight": 4}]}, {"name": "مدیریت ارزش کسب‌شده", "items": [{"id": 83, "text": "آیا PV/BCWS  محاسبه می‌شود؟", "weight": 4}, {"id": 84, "text": "آیا EV/BCWP  محاسبه می‌شود؟", "weight": 5}, {"id": 85, "text": "آیا AC/ACWP  محاسبه می‌شود؟", "weight": 2}, {"id": 86, "text": "آیا CPI  محاسبه می‌شود؟", "weight": 3}, {"id": 87, "text": "آیا SPI  محاسبه می‌شود؟", "weight": 4}, {"id": 88, "text": "آیا SV  و CV  تحلیل می‌شوند؟", "weight": 2}, {"id": 89, "text": "آیا EAC و ETC  محاسبه می‌شوند؟", "weight": 3}, {"id": 90, "text": "آیا روند شاخص‌ها تحلیل می‌شود؟", "weight": 4}, {"id": 91, "text": "آیا EVM  برای Forecast  استفاده می‌شود؟", "weight": 2}, {"id": 92, "text": "آیا مدیریت ارشد از شاخص‌های EVM  در تصمیم‌گیری استفاده می‌کند؟", "weight": 3}]}, {"name": "مدیریت ریسک", "items": [{"id": 93, "text": "آیا Risk Management Process  وجود دارد؟", "weight": 4}, {"id": 94, "text": "آیا فهرست ریسک ها  وجود دارد؟", "weight": 2}, {"id": 95, "text": "آیا ریسک‌ها قبل از اجرای پروژه شناسایی می‌شوند؟", "weight": 3}, {"id": 96, "text": "آیا Probability و Impact تعیین می‌شود؟", "weight": 4}, {"id": 97, "text": "آیا امتیاز ریسک  محاسبه می‌شود؟", "weight": 2}, {"id": 98, "text": "آیا عامل ریسک  مشخص است؟", "weight": 3}, {"id": 99, "text": "آیا Response Plan  برای ریسک‌های مهم وجود دارد؟", "weight": 4}, {"id": 100, "text": "آیا ریسک‌های High Risk  به مدیریت ارشد گزارش می‌شوند؟", "weight": 2}, {"id": 101, "text": "آیا Risk Review  به‌صورت دوره‌ای انجام می‌شود؟", "weight": 3}, {"id": 102, "text": "آیا فرصت‌ها نیز در کنار تهدیدها مدیریت می‌شوند؟", "weight": 4}]}, {"name": "مدیریت تغییرات", "items": [{"id": 103, "text": "آیا Change Request  رسمی وجود دارد؟", "weight": 2}, {"id": 104, "text": "آیا تغییرات Scope  ثبت می‌شوند؟", "weight": 3}, {"id": 105, "text": "آیا اثر تغییر بر زمان بررسی می‌شود؟", "weight": 2}, {"id": 106, "text": "آیا اثر تغییر بر هزینه بررسی می‌شود؟", "weight": 3}, {"id": 107, "text": "آیا اثر تغییر بر ریسک بررسی می‌شود؟", "weight": 4}, {"id": 108, "text": "آیا تایید تغییر  فرآیند مشخص دارد؟", "weight": 2}, {"id": 109, "text": "آیا گزارش تغییرات  نگهداری می‌شود؟", "weight": 3}, {"id": 110, "text": "آیا تغییرات بدون مجوز قابل اجرا نیستند؟", "weight": 2}]}, {"name": "مدیریت منابع", "items": [{"id": 111, "text": "آیا Resource Plan  وجود دارد؟", "weight": 2}, {"id": 112, "text": "آیا ظرفیت منابع سازمان مشخص است؟", "weight": 2}, {"id": 113, "text": "آیا Resource Loading  انجام می‌شود؟", "weight": 2}, {"id": 114, "text": "آیا Over-allocation  منابع شناسایی می‌شود؟", "weight": 3}, {"id": 115, "text": "آیا تخصیص منابع بین پروژه‌ها بهینه می‌شود؟", "weight": 2}, {"id": 116, "text": "آیا مهارت‌های مورد نیاز پروژه مشخص است؟", "weight": 3}, {"id": 117, "text": "آیا برنامه توسعه منابع وجود دارد؟", "weight": 2}, {"id": 118, "text": "آیا عملکرد منابع پروژه ارزیابی می‌شود؟", "weight": 2}]}, {"name": "مدیریت تأمین و قراردادها", "items": [{"id": 119, "text": "آیا Procurement Plan  وجود دارد؟", "weight": 3}, {"id": 120, "text": "آیا فرآیند خرید استاندارد است؟", "weight": 2}, {"id": 121, "text": "آیا Lead Time  خریدها در برنامه لحاظ می‌شود؟", "weight": 2}, {"id": 122, "text": "آیا وضعیت سفارش‌ها قابل ردیابی است؟", "weight": 2}, {"id": 123, "text": "آیا قراردادها و تعهدات مالی پایش می‌شوند؟", "weight": 2}, {"id": 124, "text": "آیا تغییرات قرارداد ثبت می‌شوند؟", "weight": 3}, {"id": 125, "text": "آیا Claims  مدیریت می‌شوند؟", "weight": 2}, {"id": 126, "text": "آیا عملکرد پیمانکاران ارزیابی می‌شود؟", "weight": 3}]}, {"name": "مدیریت کیفیت", "items": [{"id": 127, "text": "آیا Quality Plan  وجود دارد؟", "weight": 2}, {"id": 128, "text": "آیا معیارهای پذیرش مشخص هستند؟", "weight": 2}, {"id": 129, "text": "آیا برنامه بازرسی و آزمایش  وجود دارد؟", "weight": 3}, {"id": 130, "text": "آیا عدم تطابق  ثبت و پیگیری می‌شود؟", "weight": 2}, {"id": 131, "text": "آیا کیفیت در KPI  پروژه لحاظ شده است؟", "weight": 2}, {"id": 132, "text": "آیا تحلیل علت ریشه‌ای برای مشکلات کیفیت انجام می‌شود؟", "weight": 2}, {"id": 133, "text": "آیا Lدرس‌های آموخته شده  کیفیت ثبت می‌شوند؟", "weight": 2}]}, {"name": "مدیریت ارتباطات و گزارش‌دهی", "items": [{"id": 134, "text": "آیابرنامه ارتباطی  وجود دارد؟", "weight": 3}, {"id": 135, "text": "آیا مخاطبان گزارش‌ها مشخص هستند؟", "weight": 2}, {"id": 136, "text": "آیا گزارش روزانه استاندارد است؟", "weight": 3}, {"id": 137, "text": "آیا گزارش هفتگی استاندارد است؟", "weight": 2}, {"id": 138, "text": "آیا گزارش ماهانه استاندارد است؟", "weight": 2}, {"id": 139, "text": "آیا گزارش‌ها بر اساس نیاز مدیر تهیه می‌شوند؟", "weight": 3}, {"id": 140, "text": "آیا گزارش‌ها فقط اطلاعات ارائه می‌کنند یا تحلیل نیز دارند؟", "weight": 2}, {"id": 141, "text": "آیا پیش‌بینی در گزارش‌ها وجود دارد؟", "weight": 2}, {"id": 142, "text": "آیا  Actionهای مدیریتی پیگیری می‌شوند؟", "weight": 2}, {"id": 143, "text": "آیا یک Single Source of Truth  وجود دارد؟", "weight": 2}]}, {"name": "داشبورد و KPI", "items": [{"id": 144, "text": "آیا  KPIهای پروژه تعریف شده‌اند؟", "weight": 3}, {"id": 145, "text": "آیا  KPIها با اهداف سازمان مرتبط هستند؟", "weight": 2}, {"id": 146, "text": "آیا KPIها Owner  دارند؟", "weight": 3}, {"id": 147, "text": "آیا KPI ها به‌صورت دوره‌ای پایش می‌شوند؟", "weight": 2}, {"id": 148, "text": "آیا آستانه  برای KPIها مشخص است؟", "weight": 2}, {"id": 149, "text": "آیا Dashboard  مدیریتی وجود دارد؟", "weight": 3}, {"id": 150, "text": "آیا  Dashboard  به‌صورت خودکار به‌روزرسانی می‌شود؟", "weight": 2}, {"id": 151, "text": "آیا  Trend KPIها نمایش داده می‌شود؟", "weight": 2}, {"id": 152, "text": "آیا  KPIهای پیشرو  در کنار Lagging  استفاده می‌شوند؟", "weight": 2}, {"id": 153, "text": "آیا Dashboard  منجر به تصمیم مدیریتی می‌شود؟", "weight": 2}]}, {"name": "سیستم‌های اطلاعاتی و PMIS", "items": [{"id": 154, "text": "آیا PMIS  وجود دارد؟", "weight": 3}, {"id": 155, "text": "آیا سیستم اطلاعات پروژه یکپارچه است؟", "weight": 2}, {"id": 156, "text": "آیا اطلاعات Schedule و Cost یکپارچه هستند؟", "weight": 3}, {"id": 157, "text": "آیا داده‌های پروژه استاندارد هستند؟", "weight": 2}, {"id": 158, "text": "آیا دسترسی کاربران کنترل شده است؟", "weight": 2}, {"id": 159, "text": "آیا کنترل نسخه  وجود دارد؟", "weight": 3}, {"id": 160, "text": "آیا Dashboard  به داده واقعی متصل است؟", "weight": 2}, {"id": 161, "text": "آیا امکان استخراج اطلاعات مدیریتی وجود دارد؟", "weight": 2}, {"id": 162, "text": "آیا داده‌ها به‌موقع به‌روزرسانی می‌شوند؟", "weight": 2}, {"id": 163, "text": "آیا Data Quality کنترل می‌شود؟", "weight": 2}]}, {"name": "مدیریت مستندات و دانش", "items": [{"id": 164, "text": "آیا Document Management System  وجود دارد؟", "weight": 3}, {"id": 165, "text": "آیا ساختار نام‌گذاری اسناد استاندارد است؟", "weight": 2}, {"id": 166, "text": "آیا کنترل نسخه وجود دارد؟", "weight": 3}, {"id": 167, "text": "آیا اسناد قابل جستجو هستند؟", "weight": 2}, {"id": 168, "text": "آیا درس‌های گرفته شده ثبت می‌شوند؟", "weight": 2}, {"id": 169, "text": "آیا دانش پروژه‌ها به پروژه‌های بعدی منتقل می‌شود؟", "weight": 3}, {"id": 170, "text": "آیا Knowledge Base  سازمانی وجود دارد؟", "weight": 2}, {"id": 171, "text": "آیا تجربه افراد کلیدی مستندسازی می‌شود؟", "weight": 2}]}, {"name": "مدیریت ذی‌نفعان", "items": [{"id": 172, "text": "آیا ذینفع ها شناسایی می‌شوند؟", "weight": 2}, {"id": 173, "text": "آیا قدرت/علاقه آنها تحلیل می‌شود؟", "weight": 2}, {"id": 174, "text": "آیا ثبت ذینفعان وجود دارد؟", "weight": 3}, {"id": 175, "text": "آیا استراتژی ارتباطی برای آنها تعریف شده است؟", "weight": 2}, {"id": 176, "text": "آیا رضایت ذی‌نفعان اندازه‌گیری می‌شود؟", "weight": 3}, {"id": 177, "text": "آیا مسائل ذی‌نفعان پایش می‌شوند؟", "weight": 2}]}];
+const LV=[
+ {v:0,icon:'❌',label:'فاقد سیستم',desc:'هیچ رویکرد یا فرآیند مشخصی وجود ندارد.'},
+ {v:1,icon:'🌱',label:'ابتدایی / فردمحور',desc:'فعالیت‌ها فردمحور و موردی انجام می‌شوند.'},
+ {v:2,icon:'🔁',label:'تکرارشونده',desc:'برخی روش‌ها تکرار می‌شوند اما استاندارد نیستند.'},
+ {v:3,icon:'📋',label:'تعریف‌شده',desc:'فرآیندها مستند و استاندارد شده‌اند.'},
+ {v:4,icon:'📈',label:'مدیریت‌شده',desc:'عملکرد با شاخص (KPI) پایش و کنترل می‌شود.'},
+ {v:5,icon:'🏅',label:'بهینه / تعالی',desc:'بهبود مستمر، داده‌محوری و الگوبرداری وجود دارد.'}];
+const HEX={0:'#e04437',1:'#f7cf1b',2:'#f58a1f',3:'#97d548',4:'#0f9d3f',5:'#1d6fe8'};
+const BANDS=[
+ {tier:0,range:'کمتر از ۱٫۲۵',min:0,max:1.25,label:'بسیار ضعیف',icon:'📉',lv:0,rec:'نیاز فوری به استقرار یک PMO کنترلی برای ایجاد حداقل چارچوب حاکمیتی.'},
+ {tier:1,range:'۱٫۲۵ تا ۲٫۵',min:1.25,max:2.5,label:'ابتدایی',icon:'🌱',lv:2,rec:'استقرار یک PMO حمایتی که استانداردسازی فرآیندها را آغاز کند.'},
+ {tier:2,range:'۲٫۵ تا ۳٫۷۵',min:2.5,max:3.75,label:'متوسط',icon:'📈',lv:3,rec:'توسعهٔ PMO کنترلی با تمرکز بر پایش عملکرد و شاخص‌های مدیریتی.'},
+ {tier:3,range:'۳٫۷۵ و بالاتر',min:3.75,max:5.01,label:'پیشرفته',icon:'🎯',lv:5,rec:'حرکت به سمت EPMO سازمانی؛ ورود به سیاست‌گذاری کلان، مالی، اجرایی و نظارتی.'}];
+let CHECKLIST=[],TOTAL_ITEMS=0;
+const $=id=>document.getElementById(id);
+const FD='۰۱۲۳۴۵۶۷۸۹';
+const faInt=n=>String(n).replace(/\d/g,d=>FD[d]);
+const fa=(n,d=2)=>faInt((Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace(/\.?0+$/,m=>m==='.'?'':(d?'':m))).replace('.','٫');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lvOf=x=>Math.max(0,Math.min(5,Math.round(x)));
+const bandFor=x=>BANDS.find(b=>x>=b.min&&x<b.max)||BANDS[3];
+
+/* ---------- state & storage ---------- */
+const KEY='pmo_v2',SNAP='pmo_snaps';
+let S={raters:{},cur:null,cfg:null},pending=null;
+const newCfg=()=>({edits:{},del:{},add:[],next:1001});
+const wOk=w=>Math.min(5,Math.max(1,Math.round(Number(w))||3));
+function cleanCfg(c){const o=newCfg();if(!c||typeof c!=='object')return o;
+ for(const k in c.edits||{}){const e=c.edits[k];if(e&&typeof e.text==='string'&&e.text.trim())o.edits[Number(k)]={text:e.text.slice(0,400),weight:wOk(e.weight)}}
+ for(const k in c.del||{})if(c.del[k])o.del[Number(k)]=1;
+ (Array.isArray(c.add)?c.add:[]).forEach(a=>{const id=Math.round(Number(a&&a.id));if(a&&typeof a.text==='string'&&a.text.trim()&&Number.isInteger(a.si)&&a.si>=0&&a.si<BASE.length&&id>=1001)o.add.push({id,si:a.si,text:a.text.slice(0,400),weight:wOk(a.weight)})});
+ o.next=Math.max(1001,Number(c.next)||0,...o.add.map(a=>a.id+1));return o}
+function applyCustom(){
+ const c=S.cfg;
+ CHECKLIST=BASE.map((s,si)=>({name:s.name,items:s.items.filter(i=>!c.del[i.id]).map(i=>c.edits[i.id]?{id:i.id,text:c.edits[i.id].text,weight:c.edits[i.id].weight,edited:1}:i).concat(c.add.filter(a=>a.si===si).map(a=>({id:a.id,text:a.text,weight:a.weight,custom:1})))}));
+ TOTAL_ITEMS=CHECKLIST.reduce((a,s)=>a+s.items.length,0);
+ const e=document.getElementById('hsub');if(e)e.textContent=`${faInt(TOTAL_ITEMS)} سؤال · ${faInt(CHECKLIST.length)} حوزه مدیریت پروژه`;
+ const q=document.getElementById('homeQuestionCount');if(q)q.textContent=faInt(TOTAL_ITEMS);
+}
+const countAns=sc=>CHECKLIST.reduce((a,s)=>a+s.items.filter(i=>sc[i.id]!=null).length,0);
+/* add / edit / delete topics */
+let qEdit=null;
+function openQ(){$('qd').showModal();$('qText').focus()}
+function addQ(si){qEdit={si};$('qTitle').textContent='افزودن موضوع به «'+CHECKLIST[si].name+'»';$('qText').value='';$('qW').value='3';$('qReset').style.display='none';$('qDel').style.display='none';openQ()}
+function editQ(id){const si=CHECKLIST.findIndex(s=>s.items.some(i=>i.id===id)),it=CHECKLIST[si].items.find(i=>i.id===id);qEdit={si,id};
+ $('qTitle').textContent='ویرایش موضوع — '+CHECKLIST[si].name;$('qText').value=it.text;$('qW').value=String(it.weight);$('qReset').style.display=it.edited?'':'none';$('qDel').style.display='';openQ()}
+function saveQ(){const t=$('qText').value.trim();if(!t){toast('متن موضوع را بنویسید',1);return}const w=wOk($('qW').value),c=S.cfg;
+ if(qEdit.id==null)c.add.push({id:c.next++,si:qEdit.si,text:t,weight:w});
+ else if(qEdit.id>=1001){const a=c.add.find(x=>x.id===qEdit.id);if(a){a.text=t;a.weight=w}}
+ else c.edits[qEdit.id]={text:t,weight:w};
+ $('qd').close();cfgChanged();toast('موضوع ذخیره شد ✓')}
+function resetQ(){delete S.cfg.edits[qEdit.id];$('qd').close();cfgChanged();toast('متن اصلی بازگردانده شد')}
+function delQ(){if(!confirm('این موضوع حذف شود؟ امتیاز ثبت‌شده برای آن از محاسبه خارج می‌شود.'))return;snap(true);const c=S.cfg;
+ if(qEdit.id>=1001)c.add=c.add.filter(x=>x.id!==qEdit.id);else c.del[qEdit.id]=1;$('qd').close();cfgChanged();toast('موضوع حذف شد')}
+function restoreDel(si){BASE[si].items.forEach(i=>delete S.cfg.del[i.id]);cfgChanged()}
+function cfgChanged(){rebuildForm();persist(1)}
+function rebuildForm(){const open=CHECKLIST.length?CHECKLIST.map((_,i)=>{const b=$('sb-'+i);return b&&b.classList.contains('open')}):[];
+ applyCustom();buildChips();buildSections();open.forEach((o,i)=>{if(o)toggleSec(i,true)});applyAll()}
+function addRater(label,scores){const id='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);S.raters[id]={label:label||'',scores:scores||{},updatedAt:Date.now()};S.cur=id;return id}
+function me(){return S.raters[S.cur]}
+function load(){
+ try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.raters)S=j}catch(e){}
+ if(!Object.keys(S.raters).length){let sc={},lb='';try{const d=JSON.parse(localStorage.getItem('pmo_draft')||'null');if(d){sc=d.scores||{};lb=d.label||''}}catch(e){}addRater(lb,sc)}
+ if(!S.raters[S.cur])S.cur=Object.keys(S.raters)[0];
+ S.cfg=cleanCfg(S.cfg);applyCustom();
+}
+const snaps=()=>{try{return JSON.parse(localStorage.getItem(SNAP)||'[]')}catch(e){return[]}};
+function putSnaps(a){try{localStorage.setItem(SNAP,JSON.stringify(a.slice(0,6)))}catch(e){}}
+function snap(force){const a=snaps(),t=Date.now(),d={raters:S.raters,cur:S.cur,cfg:S.cfg};if(!force&&a.length&&t-a[0].t<120000)a[0]={t,d};else a.unshift({t,d});putSnaps(a)}
+let tmr;
+function persist(now){clearTimeout(tmr);setStatus('در حال ذخیره…');tmr=setTimeout(doSave,now?0:500)}
+function doSave(){try{localStorage.setItem(KEY,JSON.stringify(S));snap();setStatus('ذخیره شد ✓',1)}catch(e){setStatus('ذخیره نشد؛ فایل پشتیبان بگیرید',0)}}
+function setStatus(t,ok){const e=$('status');e.textContent=t;e.className='pill'+(ok===1?' ok':ok===0?' warn':'')}
+let tt;function toast(m,bad){const e=$('toast');e.textContent=m;e.className='toast show'+(bad?' bad':'');clearTimeout(tt);tt=setTimeout(()=>e.className='toast',2600)}
+
+/* ---------- aggregation ---------- */
+function wavg(sc){let w=0,ws=0;CHECKLIST.forEach(s=>s.items.forEach(it=>{const v=sc[it.id];if(v!=null){w+=it.weight;ws+=it.weight*v}}));return w?ws/w:null}
+function agg(sel){
+ const ids=(sel==='all'||!S.raters[sel])?Object.keys(S.raters):[sel];
+ const rs=ids.filter(i=>countAns(S.raters[i].scores)>0);
+ if(!rs.length)return null;
+ const dist=[0,0,0,0,0,0],items=[];let tW=0,tWS=0,ans=0;
+ const secs=CHECKLIST.map((s,si)=>{let w=0,ws=0,a=0;const d=[0,0,0,0,0,0];
+  s.items.forEach(it=>{let sum=0,n=0;rs.forEach(r=>{const v=S.raters[r].scores[it.id];if(v!=null){sum+=v;n++;d[v]++;dist[v]++}});
+   if(n){const av=sum/n;w+=it.weight;ws+=it.weight*av;a+=n;items.push({id:it.id,text:it.text,weight:it.weight,avg:av,si})}});
+  tW+=w;tWS+=ws;ans+=a;return{si,name:s.name,avg:w?ws/w:null,dist:d,answered:a}});
+ return{n:rs.length,overall:tW?tWS/tW:null,secs,items,dist,ans,completion:ans/(rs.length*TOTAL_ITEMS),
+  raters:rs.map(i=>({label:S.raters[i].label||'بدون نام',score:wavg(S.raters[i].scores),answered:countAns(S.raters[i].scores)}))};
+}
+
+/* ---------- scoring view ---------- */
+function buildTiles(){$('tiles').innerHTML=LV.map(l=>`<div class="tile k3d lv${l.v}"><span class="n">${faInt(l.v)}</span><span class="l">${l.icon} ${l.label}</span><span class="d">${l.desc}</span></div>`).join('')}
+function buildChips(){$('chips').innerHTML=CHECKLIST.map((s,i)=>`<button class="chip" id="chip-${i}" onclick="jump(${i})">${faInt(i+1)}. ${s.name}</button>`).join('')}
+function buildSections(){
+ $('sections').innerHTML=CHECKLIST.map((s,si)=>{const ws=s.items.reduce((a,i)=>a+i.weight,0),dc=BASE[si].items.filter(i=>S.cfg.del[i.id]).length;
+  return`<div class="sec" id="sec-${si}"><button class="shead" id="sh-${si}" onclick="toggleSec(${si})"><span class="no">${faInt(si+1)}</span><span class="nm">${s.name}</span><span class="secavg" id="sa-${si}"></span><span class="mt">${faInt(s.items.length)} سؤال · وزن ${faInt(ws)}</span><span class="cv">▾</span></button>
+  <div class="sbody" id="sb-${si}">${s.items.map(itemHtml).join('')}<button class="sbtn addq" onclick="addQ(${si})">＋ افزودن موضوع به این حوزه</button>${dc?`<button class="sbtn" style="margin-top:8px" onclick="restoreDel(${si})">↩️ بازگردانی ${faInt(dc)} موضوع حذف‌شده</button>`:''}</div></div>`}).join('')}
+function itemHtml(it,ix){
+ return`<div class="item"><div class="qrow"><div class="qt">${faInt(ix+1)}. ${esc(it.text)}</div><div class="qa">${it.custom?'<span class="tag">افزوده‌شده</span>':it.edited?'<span class="tag">ویرایش‌شده</span>':''}<span class="wt">وزن ${faInt(it.weight)}</span><button class="ib" onclick="editQ(${it.id})" title="ویرایش یا حذف موضوع" aria-label="ویرایش موضوع">✏️</button></div></div>
+ <div class="scale">${LV.map(l=>`<button class="sb lv${l.v}" id="b-${it.id}-${l.v}" onclick="setScore(${it.id},${l.v})" title="${l.label}" aria-label="امتیاز ${l.v}: ${l.label}">${faInt(l.v)}<small>${l.label.split(' ')[0]}</small></button>`).join('')}</div></div>`}
+function toggleSec(i,open){const h=$('sh-'+i),b=$('sb-'+i);const o=open===undefined?!h.classList.contains('open'):open;h.classList.toggle('open',o);b.classList.toggle('open',o)}
+function jump(i){CHECKLIST.forEach((_,k)=>toggleSec(k,k===i));$('sec-'+i).scrollIntoView({behavior:'smooth',block:'start'})}
+function setScore(id,v){const sc=me().scores;if(sc[id]===v)delete sc[id];else sc[id]=v;me().updatedAt=Date.now();applyItem(id);updateProgress();persist()}
+function applyItem(id){const v=me().scores[id];for(let k=0;k<6;k++){const b=$(`b-${id}-${k}`);if(b)b.classList.toggle('sel',v===k)}}
+function applyAll(){CHECKLIST.forEach(s=>s.items.forEach(i=>applyItem(i.id)));updateProgress()}
+function updateProgress(){
+ const sc=me().scores,n=countAns(sc);
+ $('pfill').style.width=Math.round(n/TOTAL_ITEMS*100)+'%';
+ $('ptxt').textContent=`${faInt(n)} از ${faInt(TOTAL_ITEMS)}`;
+ $('sprog').textContent=`${faInt(n)} از ${faInt(TOTAL_ITEMS)} سؤال پاسخ داده شده`;
+ CHECKLIST.forEach((s,si)=>{$('chip-'+si).classList.toggle('done',s.items.every(i=>sc[i.id]!=null));
+  let w=0,ws=0;s.items.forEach(i=>{if(sc[i.id]!=null){w+=i.weight;ws+=i.weight*sc[i.id]}});
+  const e=$('sa-'+si);if(w){const a=ws/w;e.style.display='block';e.textContent=fa(a,1);e.className=`secavg k3s lv${lvOf(a)}`}else e.style.display='none'});
+}
+function buildRaterBar(){
+ const ids=Object.keys(S.raters);
+ $('raterSel').innerHTML=ids.map(id=>`<option value="${id}">${esc(S.raters[id].label||'ارزیاب بدون نام')}</option>`).join('');
+ $('raterSel').value=S.cur;$('raterName').value=me().label;
+ $('avatar').textContent=(me().label||'؟').trim().charAt(0)||'؟';
+}
+function newRater(){if(!pmoCheckRaterCapacity(Object.keys(S.raters).length+1))return;addRater('',{});persist(1);refreshAll();$('raterName').focus()}
+function delRater(){
+ if(!confirm('این ارزیاب و همه امتیازهایش حذف شود؟ (قبل از حذف، نسخهٔ خودکار گرفته می‌شود)'))return;
+ snap(true);delete S.raters[S.cur];if(!Object.keys(S.raters).length)addRater('',{});S.cur=Object.keys(S.raters)[0];persist(1);refreshAll();
+}
+function refreshAll(){rebuildForm();buildRaterBar();applyAll();const v=document.querySelector('.view.active').id.slice(5);if(v==='dash'){buildDashSel();renderDash()}if(v==='res')renderRes()}
+
+/* ---------- dashboard ---------- */
+function ring(v,hex,sz){const r=42,c=2*Math.PI*r;return`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--bd)" stroke-width="11"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="${hex}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c-(v/5)*c}"/></svg>`}
+function radar(secs){
+ const cx=210,cy=210,R=150,n=secs.length,pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};let g='';
+ for(let k=1;k<=5;k++)g+=`<polygon points="${secs.map((_,i)=>pt(i,R*k/5).join(',')).join(' ')}" fill="none" stroke="var(--bd)"/>`;
+ secs.forEach((s,i)=>{const p=pt(i,R),q=pt(i,R+23);g+=`<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="var(--bd)"/><g class="rb" data-i="${i}" data-x="${q[0]}" data-y="${q[1]}" tabindex="0" role="button" aria-label="${esc(s.name)}"><circle cx="${q[0]}" cy="${q[1]}" r="13" fill="var(--navy2)" stroke="var(--gold)" stroke-width="1.6"/><text x="${q[0]}" y="${q[1]+4}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fff">${faInt(i+1)}</text></g>`});
+ g+=`<polygon points="${secs.map((s,i)=>pt(i,R*(s.avg||0)/5).join(',')).join(' ')}" fill="rgba(29,111,232,.22)" stroke="#1d6fe8" stroke-width="2.5" stroke-linejoin="round"/>`;
+ secs.forEach((s,i)=>{const p=pt(i,R*(s.avg||0)/5);g+=`<circle class="rb" data-i="${i}" data-x="${p[0]}" data-y="${p[1]}" cx="${p[0]}" cy="${p[1]}" r="7" fill="${HEX[lvOf(s.avg||0)]}" stroke="#fff" stroke-width="2" style="cursor:pointer"/>`});
+ return`<svg viewBox="0 0 420 420" class="radar" role="img" aria-label="نمودار راداری حوزه‌ها">${g}<g id="rtip" visibility="hidden" pointer-events="none"><rect rx="8" fill="#091a40" stroke="#e0a920" stroke-width="1.5"/><text font-size="12.5" font-weight="800" fill="#fff" text-anchor="middle" direction="rtl"></text></g></svg>`}
+function donut(dist){
+ const tot=dist.reduce((a,b)=>a+b,0),r=42,c=2*Math.PI*r;let off=0,seg='';
+ dist.forEach((n,k)=>{if(!n)return;const L=n/tot*c;seg+=`<circle cx="50" cy="50" r="${r}" fill="none" stroke="${HEX[k]}" stroke-width="13" stroke-dasharray="${L} ${c-L}" stroke-dashoffset="${-off}"/>`;off+=L});
+ return`<div class="donutw"><div class="ringw" style="width:170px;height:170px"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--bd)" stroke-width="13"/>${seg}</svg><div class="c"><b style="font-size:26px">${faInt(tot)}</b><span>پاسخ ثبت‌شده</span></div></div>
+ <div class="lgd">${LV.map(l=>`<div><i class="k3s lv${l.v}">${faInt(l.v)}</i>${l.label} — <b>${faInt(dist[l.v])}</b> (${faInt(Math.round(dist[l.v]/tot*100))}٪)</div>`).join('')}</div></div>`}
+function rkRow(s){const l=lvOf(s.avg);return`<div class="drow" style="grid-template-columns:30px 1fr 52px"><span class="nb k3s lv${l}">${faInt(s.si+1)}</span><span class="nm">${s.name}</span><span class="v k3s lv${l}">${fa(s.avg,1)}</span></div>`}
+function wireRadar(secs){
+ const s=document.querySelector('.radar');if(!s)return;
+ const tip=s.querySelector('#rtip'),bg=tip.querySelector('rect'),tx=tip.querySelector('text');
+ const show=el=>{if(!el)return;const i=+el.dataset.i,sc=secs[i];
+  tx.textContent=`${faInt(i+1)}. ${sc.name} — ${sc.avg===null?'بدون داده':fa(sc.avg)}`;tip.setAttribute('visibility','visible');
+  const w=tx.getComputedTextLength()+22,h=26;let x=+el.dataset.x,y=+el.dataset.y;
+  x=Math.max(w/2+4,Math.min(416-w/2,x));y=y<210?y+20:y-h-20;
+  bg.setAttribute('x',x-w/2);bg.setAttribute('y',y);bg.setAttribute('width',w);bg.setAttribute('height',h);
+  tx.setAttribute('x',x);tx.setAttribute('y',y+17)};
+ const hide=()=>tip.setAttribute('visibility','hidden');
+ s.addEventListener('mouseover',e=>show(e.target.closest('[data-i]')));
+ s.addEventListener('mouseleave',hide);
+ s.addEventListener('click',e=>show(e.target.closest('[data-i]')));
+ s.addEventListener('focusin',e=>show(e.target.closest('[data-i]')));
+ s.addEventListener('focusout',hide);
+ const lg=document.getElementById('rlg');
+ if(lg){lg.addEventListener('mouseover',e=>{const r=e.target.closest('[data-j]');if(r)show(s.querySelector(`g.rb[data-i="${r.dataset.j}"]`))});lg.addEventListener('mouseleave',hide)}
+}
+function buildDashSel(){const s=$('dashSel'),v=s.value||'all';s.innerHTML='<option value="all">میانگین همهٔ ارزیاب‌ها</option>'+Object.keys(S.raters).map(id=>`<option value="${id}">${esc(S.raters[id].label||'ارزیاب بدون نام')}</option>`).join('');s.value=S.raters[v]||v==='all'?v:'all'}
+function renderDash(){
+ const A=agg($('dashSel').value||'all');
+ if(!A||A.overall===null){$('dashEmpty').style.display='block';$('dashBody').style.display='none';return}
+ $('dashEmpty').style.display='none';$('dashBody').style.display='block';
+ const o=A.overall,bd=bandFor(o),rk=A.secs.filter(s=>s.avg!==null).sort((a,b)=>b.avg-a.avg),best=rk[0],worst=rk[rk.length-1];
+ const low=A.items.filter(i=>i.avg<=1.5).length,crit=A.items.filter(i=>i.avg<=2&&i.weight>=4).length,strong=A.items.filter(i=>i.avg>=3.5).length;
+ const nm=s=>`«${s.name}»`,pct=Math.round(A.completion*100);
+ const pri=A.items.filter(i=>i.avg<5).map(i=>({...i,gap:i.weight*(5-i.avg)})).sort((a,b)=>b.gap-a.gap).slice(0,10);
+ const gapv=best&&worst?best.avg-worst.avg:0;
+ let h=`<div class="card herocard"><div class="ringw">${ring(o,HEX[lvOf(o)])}<div class="c"><b>${fa(o)}</b><span>از ۵</span></div></div>
+ <div><span class="badge k3d lv${bd.lv}">${bd.icon} سطح ${faInt(bd.tier)} — ${bd.label}</span><h4>${bd.rec.split('؛')[0]}</h4><p>${bd.rec}</p></div></div>
+ <div class="kpis">
+  <div class="kpi" style="--kc:#1d6fe8"><span>تکمیل پرسشنامه</span><b>${faInt(pct)}٪</b><small>${faInt(A.ans)} پاسخ از ${faInt(A.n*TOTAL_ITEMS)}</small></div>
+  <div class="kpi" style="--kc:#143272"><span>تعداد ارزیاب</span><b>${faInt(A.n)}</b><small>نفر در این تحلیل</small></div>
+  <div class="kpi" style="--kc:#0f9d3f"><span>قوی‌ترین حوزه</span><b style="font-size:15px;line-height:1.6">${best.name}</b><small>امتیاز ${fa(best.avg)}</small></div>
+  <div class="kpi" style="--kc:#e04437"><span>ضعیف‌ترین حوزه</span><b style="font-size:15px;line-height:1.6">${worst.name}</b><small>امتیاز ${fa(worst.avg)}</small></div>
+  <div class="kpi" style="--kc:#f58a1f"><span>بندهای ضعیف (≤ ۱٫۵)</span><b>${faInt(low)}</b><small>${faInt(crit)} بند با وزن ۴ و بالاتر</small></div>
+  <div class="kpi" style="--kc:#97d548"><span>بندهای قوی (≥ ۳٫۵)</span><b>${faInt(strong)}</b><small>در سطح تعریف‌شده یا بالاتر</small></div></div>
+ <div class="card"><h3>🕸️ نمودار راداری ۱۹ حوزه</h3><div class="radcard"><div>${radar(A.secs)}</div><div><p style="font-size:12px;color:var(--faint);margin:0 0 10px">اشاره‌گر را روی هر شماره یا نقطه ببرید (در موبایل لمس کنید) تا نام حوزه نمایش داده شود.</p><div class="rlg" id="rlg">${A.secs.map((s,i)=>`<span class="ri" data-j="${i}"><b class="k3s lv${lvOf(s.avg||0)}">${faInt(i+1)}</b><span style="flex:1">${s.name}</span><b class="k3s lv${lvOf(s.avg||0)}" style="min-width:38px">${s.avg===null?'—':fa(s.avg,1)}</b></span>`).join('')}</div></div></div></div>
+ <div class="g2"><div class="card"><h3>🍩 توزیع سطح پاسخ‌ها</h3>${donut(A.dist)}</div>
+ <div class="card"><h3>🏆 رتبه‌بندی حوزه‌ها</h3><div style="font-size:12px;font-weight:800;color:var(--faint);margin-bottom:6px">۵ حوزهٔ برتر</div>${rk.slice(0,5).map(rkRow).join('')}<div style="font-size:12px;font-weight:800;color:var(--faint);margin:14px 0 6px">۵ حوزهٔ نیازمند بهبود</div>${rk.slice(-5).reverse().map(rkRow).join('')}</div></div>
+ <div class="card"><h3>📐 امتیاز هر حوزه</h3>${A.secs.map((s,i)=>{const v=s.avg||0,l=lvOf(v);return`<div class="drow"><span class="nb k3s lv${l}">${faInt(i+1)}</span><span class="nm">${s.name}</span><div class="dtrack"><div class="k3s lv${l}" style="width:${(v/5*100).toFixed(1)}%"></div></div><span class="v k3s lv${l}">${s.avg===null?'—':fa(v,1)}</span></div>`}).join('')}</div>
+ <div class="card"><h3>🧱 ترکیب سطح پاسخ‌ها در هر حوزه</h3>${A.secs.map((s,i)=>{const t=s.dist.reduce((a,b)=>a+b,0)||1;return`<div style="margin-bottom:10px"><div style="font-size:12.5px;font-weight:700;margin-bottom:4px">${faInt(i+1)}. ${s.name}</div><div class="stack">${s.dist.map((n,k)=>n?`<div class="k3s lv${k}" style="width:${n/t*100}%" title="سطح ${k}: ${n}">${n/t>.08?faInt(n):''}</div>`:'').join('')}</div></div>`}).join('')}</div>
+ <div class="card"><h3>🎯 ۱۰ اولویت برتر بهبود (بیشترین شکاف × وزن)</h3><div class="tscroll"><table class="tbl"><tr><th>#</th><th>سؤال</th><th>حوزه</th><th>وزن</th><th>امتیاز</th></tr>
+ ${pri.map((p,i)=>`<tr><td>${faInt(i+1)}</td><td>${p.text}</td><td>${CHECKLIST[p.si].name}</td><td>${faInt(p.weight)}</td><td><span class="sc k3s lv${lvOf(p.avg)}">${fa(p.avg,1)}</span></td></tr>`).join('')}</table></div></div>`;
+ h+=`<div class="card analysis"><h3>🧠 تحلیل و بررسی شاخص‌ها</h3>
+ <p>نمرهٔ کلی بلوغ PMO برابر <b>${fa(o)} از ۵</b> است و سازمان در سطح <b>«${bd.label}»</b> (سطح ${faInt(bd.tier)}) قرار می‌گیرد. ${bd.rec}</p>
+ <p><b>نقاط قوت:</b> ${rk.slice(0,3).map(s=>`${nm(s)} (${fa(s.avg)})`).join('، ')}.</p>
+ <p><b>نقاط ضعف:</b> ${rk.slice(-3).reverse().map(s=>`${nm(s)} (${fa(s.avg)})`).join('، ')}. این حوزه‌ها باید در اولویت برنامهٔ بهبود باشند.</p>
+ <p>اختلاف بهترین و ضعیف‌ترین حوزه <b>${fa(gapv)}</b> امتیاز است${gapv>=1.5?'؛ این یعنی توسعهٔ PMO نامتوازن بوده و حوزه‌های عقب‌مانده می‌توانند مزیت حوزه‌های قوی را خنثی کنند.':'؛ این یعنی توسعهٔ حوزه‌ها نسبتاً متوازن است.'}</p>
+ <p>از میان پاسخ‌های ثبت‌شده، ${faInt(low)} بند امتیاز ۱٫۵ یا کمتر دارند و ${faInt(crit)} بند از آن‌ها وزن ۴ یا بالاتر دارند؛ اثر این بندها بر نمرهٔ نهایی بیشتر است.${pct<80?` توجه: فقط ${faInt(pct)}٪ پرسشنامه تکمیل شده و تحلیل ممکن است با تکمیل کامل تغییر کند.`:''}</p>
+ <div class="h">اقدام‌های پیشنهادی</div><ul>
+ <li>برنامهٔ بهبود را از ${nm(worst)} شروع کنید و هدف را رسیدن به سطح ۳ (فرآیند مستند و استاندارد) بگذارید.</li>
+ ${pri[0]?`<li>نخستین بند اولویت‌دار: «${pri[0].text}» در حوزهٔ ${nm(CHECKLIST[pri[0].si])}.</li>`:''}
+ <li>${o<2.5?'ابتدا حداقل چارچوب حاکمیتی و استانداردهای پایه را مستقر کنید و پس از آن به سراغ شاخص‌های پایش بروید.':o<3.75?'پایش با شاخص‌ها و گزارش‌های مدیریتی را تثبیت کنید تا فرآیندهای مستند به نتیجهٔ قابل اندازه‌گیری برسند.':'به بهبود مستمر، الگوبرداری و گسترش اختیارات PMO در سطح سازمان بپردازید.'}</li>
+ ${A.n>1?'<li>برای بندهایی که ارزیاب‌ها نظر متفاوت دارند، یک جلسهٔ هم‌سوسازی برگزار کنید.</li>':''}</ul></div>`;
+ $('dashBody').innerHTML=h;wireRadar(A.secs);
+}
+
+/* ---------- final result ---------- */
+function renderRes(){
+ const A=agg('all');
+ if(!A||A.overall===null){$('resEmpty').style.display='block';$('resBody').style.display='none';return}
+ $('resEmpty').style.display='none';$('resBody').style.display='block';
+ const o=A.overall,bd=bandFor(o);
+ $('resBody').innerHTML=`<div class="card"><h3>🎯 نمره کلی و تصمیم پیشنهادی</h3><div class="herocard"><div class="ringw">${ring(o,HEX[lvOf(o)])}<div class="c"><b>${fa(o)}</b><span>از ۵</span></div></div>
+ <div><span class="badge k3d lv${bd.lv}">${bd.icon} سطح ${faInt(bd.tier)} — ${bd.label}</span><h4>${bd.rec.split('؛')[0]}</h4><p>${bd.rec}</p></div></div>
+ <table class="bt" style="width:100%;border-collapse:collapse;margin-top:14px"><tr><th>سطح</th><th>بازهٔ امتیاز</th><th>وضعیت بلوغ</th><th>اقدام پیشنهادی</th></tr>
+ ${BANDS.map(b=>`<tr class="${b.tier===bd.tier?'cur':''}"><td><span class="k3s lv${b.lv}" style="border-radius:7px;padding:2px 9px;font-weight:900">${faInt(b.tier)}</span></td><td>${b.range}</td><td>${b.label}</td><td style="text-align:start">${b.rec}</td></tr>`).join('')}</table></div>
+ <div class="card"><h3>📐 میانگین به تفکیک حوزه</h3>${A.secs.map((s,i)=>{const v=s.avg||0,l=lvOf(v);return`<div class="drow"><span class="nb k3s lv${l}">${faInt(i+1)}</span><span class="nm">${s.name}</span><div class="dtrack"><div class="k3s lv${l}" style="width:${(v/5*100).toFixed(1)}%"></div></div><span class="v k3s lv${l}">${s.avg===null?'—':fa(v,1)}</span></div>`}).join('')}</div>
+ <div class="card"><h3>🧑‍🤝‍🧑 شرکت‌کنندگان (${faInt(A.raters.length)} نفر)</h3>${A.raters.sort((a,b)=>(b.score||0)-(a.score||0)).map(r=>`<div class="rr"><span class="rn">${esc(r.label)}</span><span style="color:var(--faint);font-size:11.5px">${faInt(r.answered)}/${faInt(TOTAL_ITEMS)}</span><b class="k3s lv${lvOf(r.score||0)}" style="border-radius:8px;padding:2px 10px">${r.score===null?'—':fa(r.score)}</b></div>`).join('')}</div>`;
+}
+
+/* ---------- backup & restore ---------- */
+const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())};
+function downloadBackup(){
+ const data={app:'pmo-maturity',version:2,exportedAt:new Date().toISOString(),current:S.cur,raters:S.raters,cfg:S.cfg};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));a.download='pmo-backup-'+stamp()+'.json';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('فایل پشتیبان دانلود شد ✓');
+}
+function clean(j){
+ const out={};if(!j||typeof j.raters!=='object')return out;
+ for(const k in j.raters){const x=j.raters[k];if(!x||typeof x!=='object')continue;const sc={};
+  for(const q in (x.scores||{})){const v=Number(x.scores[q]),qi=Number(q);if(Number.isInteger(v)&&v>=0&&v<=5&&Number.isInteger(qi)&&qi>=1&&qi<=99999)sc[qi]=v}
+  const id=String(k).replace(/[^\w-]/g,'').slice(0,40)||('r'+Math.random().toString(36).slice(2,7));
+  out[id]={label:String(x.label||'').slice(0,60),scores:sc,updatedAt:Number(x.updatedAt)||Date.now()}}
+ return out;
+}
+function restoreFile(f){
+ const rd=new FileReader();
+ rd.onload=()=>{try{const j=JSON.parse(rd.result);if(j.app!=='pmo-maturity')throw 0;const inc=clean(j);if(!Object.keys(inc).length)throw 0;pending={raters:inc,cfg:cleanCfg(j.cfg)};
+  $('rinfo').textContent=`در فایل ${faInt(Object.keys(inc).length)} ارزیاب پیدا شد. چگونه بازیابی شود؟`;$('rchoice').style.display='block'}catch(e){toast('این فایل، پشتیبان معتبر این سامانه نیست',1)}};
+ rd.readAsText(f);
+}
+function applyRestore(mode){
+ if(!pending)return;
+ const P=pending;
+ const projected=mode==='replace'?Object.keys(P.raters).length:new Set([...Object.keys(S.raters),...Object.keys(P.raters)]).size;
+ if(!pmoCheckRaterCapacity(projected))return;
+ snap(true);
+ if(mode==='replace'){S.raters=P.raters;S.cfg=P.cfg}
+ else{const map={};
+  P.cfg.add.forEach(a=>{const ex=S.cfg.add.find(x=>x.id===a.id);if(ex&&ex.text===a.text&&ex.si===a.si)return;let id=a.id;if(ex){id=S.cfg.next++;map[a.id]=id}S.cfg.add.push({...a,id});S.cfg.next=Math.max(S.cfg.next,id+1)});
+  for(const k in P.cfg.edits)if(!S.cfg.edits[k])S.cfg.edits[k]=P.cfg.edits[k];
+  for(const k in P.cfg.del)S.cfg.del[k]=1;
+  for(const r in P.raters){const sc={};for(const q in P.raters[r].scores)sc[map[q]||q]=P.raters[r].scores[q];P.raters[r].scores=sc}
+  for(const k in P.raters){if(!S.raters[k]||P.raters[k].updatedAt>=S.raters[k].updatedAt)S.raters[k]=P.raters[k]}}
+ S.cur=S.raters[S.cur]?S.cur:Object.keys(S.raters)[0];pending=null;$('rchoice').style.display='none';
+ persist(1);refreshAll();renderSnaps();toast('بازیابی انجام شد ✓');
+}
+function renderSnaps(){
+ const a=snaps();
+ $('snaps').innerHTML=a.length?a.map((s,i)=>{const d=new Date(s.t),n=Object.keys(s.d.raters).length;
+  return`<div class="snap"><span>${d.toLocaleDateString('fa-IR')} — ${d.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})} · ${faInt(n)} ارزیاب</span><button class="sbtn" onclick="restoreSnap(${i})">بازیابی</button></div>`}).join(''):'<p style="margin:0">هنوز نسخه‌ای ثبت نشده است.</p>';
+}
+function restoreSnap(i){const s=snaps()[i];if(!s)return;if(!pmoCheckRaterCapacity(Object.keys(s.d.raters||{}).length))return;if(!confirm('داده‌های فعلی با این نسخه جایگزین شود؟'))return;snap(true);S={raters:s.d.raters,cur:s.d.cur,cfg:cleanCfg(s.d.cfg)};if(!S.raters[S.cur])S.cur=Object.keys(S.raters)[0];persist(1);refreshAll();renderSnaps();toast('نسخه بازیابی شد ✓')}
+function resetAll(){if(!confirm('همه ارزیاب‌ها و امتیازها پاک شود؟ (یک نسخهٔ خودکار پیش از پاک‌سازی ذخیره می‌شود)'))return;snap(true);S={raters:{},cur:null,cfg:newCfg()};addRater('',{});persist(1);refreshAll();renderSnaps();toast('داده‌ها پاک شد')}
+function openBk(){renderSnaps();$('rchoice').style.display='none';$('bk').showModal()}
+
+
+/* ---------- signed offline license ---------- */
+const PMO_LICENSE_PUBLIC_KEY={
+ kty:'EC',crv:'P-256',
+ x:'hVmuLRh2G6OWhHQ8qD0njk1MYbBYG1jlArb5gVCQrWI',
+ y:'Jkjj25XccgObGCw8JBAdT2WcAmu794NPKVuSukIjPQQ',
+ ext:true
+};
+const PMO_LICENSE_STORAGE='pmo_license_v1';
+let pmoActiveLicense=null,pmoPendingAction=null,pmoAccessBusy=false;
+const pmoEncoder=new TextEncoder();
+function pmoDecodeB64Url(value){
+ if(typeof value!=='string'||!value||!/^[A-Za-z0-9_-]+$/.test(value))throw new Error('ساختار کد لایسنس معتبر نیست.');
+ let b64=value.replace(/-/g,'+').replace(/_/g,'/');b64+='='.repeat((4-b64.length%4)%4);
+ let raw;try{raw=atob(b64)}catch(e){throw new Error('کد لایسنس قابل خواندن نیست.')}
+ return Uint8Array.from(raw,c=>c.charCodeAt(0));
+}
+function pmoValidDate(value){
+ if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+ const d=new Date(value+'T12:00:00');
+ return Number.isFinite(d.getTime())&&d.getFullYear()===Number(value.slice(0,4))&&(d.getMonth()+1)===Number(value.slice(5,7))&&d.getDate()===Number(value.slice(8,10));
+}
+function pmoToday(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+async function verifyPmoLicense(rawCode,options={}){
+ if(!window.crypto||!crypto.subtle)throw new Error('اعتبارسنجی رمزنگاری در این مرورگر در دسترس نیست؛ فایل را با Chrome یا Edge به‌روز و ترجیحاً از طریق HTTPS اجرا کنید.');
+ const code=String(rawCode||'').trim().replace(/\s+/g,'');
+ const parts=code.split('.');
+ if(parts.length!==3||parts[0]!=='PMS1')throw new Error('قالب کد لایسنس صحیح نیست. کد کامل صادرشده را وارد کنید.');
+ const payloadBytes=pmoDecodeB64Url(parts[1]),signature=pmoDecodeB64Url(parts[2]);
+ if(signature.length!==64)throw new Error('امضای کد لایسنس ناقص یا نامعتبر است.');
+ let payload;try{payload=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(payloadBytes))}catch(e){throw new Error('اطلاعات داخل کد لایسنس معتبر نیست.')}
+ let key;try{key=await crypto.subtle.importKey('jwk',PMO_LICENSE_PUBLIC_KEY,{name:'ECDSA',namedCurve:'P-256'},false,['verify'])}catch(e){throw new Error('کلید عمومی لایسنس قابل بارگذاری نیست.')}
+ let signatureOk=false;try{signatureOk=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,signature,payloadBytes)}catch(e){}
+ if(!signatureOk)throw new Error('امضای دیجیتال لایسنس تأیید نشد؛ کد دستکاری شده یا برای این سامانه صادر نشده است.');
+ if(payload.product!=='PMS'||payload.ver!==1)throw new Error('این لایسنس متعلق به این نسخه از سامانه نیست.');
+ if(typeof payload.customer!=='string'||!payload.customer.trim()||typeof payload.licenseId!=='string'||!payload.licenseId)throw new Error('مشخصات مشتری یا شناسه لایسنس ناقص است.');
+ if(!pmoValidDate(payload.start))throw new Error('تاریخ شروع لایسنس معتبر نیست.');
+ if(typeof payload.perpetual!=='boolean')throw new Error('نوع اعتبار لایسنس معتبر نیست.');
+ if(payload.perpetual){if(payload.end!==null)throw new Error('تاریخ پایان لایسنس دائمی باید خالی باشد.')}else if(!pmoValidDate(payload.end)||payload.end<payload.start){throw new Error('تاریخ پایان لایسنس معتبر نیست.');}
+ const maxUsers=Number(payload.maxUsers),maxProjects=Number(payload.maxProjects);
+ if(!Number.isSafeInteger(maxUsers)||maxUsers<0||!Number.isSafeInteger(maxProjects)||maxProjects<0)throw new Error('محدودیت کاربران یا پروژه‌ها معتبر نیست.');
+ const today=pmoToday();
+ if(!options.allowExpired){
+  if(today<payload.start)throw new Error('اعتبار این لایسنس هنوز شروع نشده است. تاریخ شروع: '+payload.start);
+  if(!payload.perpetual&&today>payload.end)throw new Error('اعتبار این لایسنس در تاریخ '+payload.end+' به پایان رسیده است. برای تمدید، کد جدید دریافت کنید.');
+ }
+ return payload;
+}
+function pmoExecuteAccess(action){if(action==='guide')openGuidePage();else if(typeof action==='string'&&action.startsWith('view:'))setView(action.slice(5));else setView('score')}
+async function requestPmoAccess(action){
+ if(pmoAccessBusy)return;pmoAccessBusy=true;pmoPendingAction=action;
+ let stored='';try{stored=localStorage.getItem(PMO_LICENSE_STORAGE)||''}catch(e){}
+ if(stored){
+  try{pmoActiveLicense=await verifyPmoLicense(stored);const dest=pmoPendingAction;pmoPendingAction=null;pmoExecuteAccess(dest);pmoAccessBusy=false;return}
+  catch(e){pmoActiveLicense=null;openPmoLicenseDialog(e.message)}
+ }else openPmoLicenseDialog('برای ورود، کد لایسنس معتبر را از تهیه‌کننده دریافت و وارد کنید.');
+ pmoAccessBusy=false;
+}
+function openPmoLicenseDialog(message){
+ const d=$('licenseDialog'),s=$('licenseStatus');
+ $('licenseCodeInput').value='';$('licenseFileInput').value='';
+ s.textContent=message||'کد لایسنس را وارد کنید.';s.className='lic-status'+(message?' error':'');
+ if(!d.open)d.showModal();
+}
+function loadPmoLicenseFile(input){
+ const f=input&&input.files&&input.files[0];if(!f)return;
+ const reader=new FileReader();reader.onload=()=>{$('licenseCodeInput').value=String(reader.result||'').trim();$('licenseStatus').textContent='فایل خوانده شد؛ برای بررسی و ورود دکمه را بزنید.';$('licenseStatus').className='';};reader.onerror=()=>{$('licenseStatus').textContent='خواندن فایل لایسنس انجام نشد.';$('licenseStatus').className='error';};reader.readAsText(f);
+}
+async function activatePmoLicense(){
+ const btn=$('licenseActivateBtn'),status=$('licenseStatus');btn.disabled=true;status.textContent='در حال بررسی امضای دیجیتال و اعتبار لایسنس…';status.className='';
+ try{
+  const code=String($('licenseCodeInput').value||'').trim().replace(/\s+/g,'');
+  const license=await verifyPmoLicense(code);pmoActiveLicense=license;
+  let stored=true;try{localStorage.setItem(PMO_LICENSE_STORAGE,code)}catch(e){stored=false}
+  const destination=pmoPendingAction||'assessment';pmoPendingAction=null;
+  $('licenseDialog').close();$('licenseCodeInput').value='';$('licenseFileInput').value='';
+  if(destination==='license-info')showPmoLicenseInfo();else pmoExecuteAccess(destination);
+  if(stored)toast('لایسنس با موفقیت تأیید و فعال شد ✓');else toast('لایسنس تأیید شد؛ اما ذخیره‌سازی مرورگر در دسترس نیست و در مراجعه بعدی باید دوباره وارد شود.',1);
+ }catch(e){status.textContent=e&&e.message?e.message:'بررسی لایسنس ناموفق بود.';status.className='error'}
+ finally{btn.disabled=false}
+}
+function cancelPmoLicense(){pmoPendingAction=null;$('licenseDialog').close()}
+function pmoRaterLimit(){if(!pmoActiveLicense)return Infinity;const n=Number(pmoActiveLicense.maxUsers);return n===0?Infinity:n}
+function pmoCheckRaterCapacity(projected){const limit=pmoRaterLimit();if(projected>limit){toast('سقف لایسنس شما '+faInt(limit)+' ارزیاب است؛ برای افزودن ارزیاب بیشتر لایسنس را ارتقا دهید.',1);return false}return true}
+
+function pmoLicenseDateText(iso){
+ if(!iso)return 'دائمی';
+ const m=String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+ return m?`${faInt(m[3])}/${faInt(m[2])}/${faInt(m[1])}`:String(iso);
+}
+function pmoLicenseField(label,value){
+ return `<div class="lic-info-item"><span>${label}</span><strong>${esc(value==null||value===''?'—':String(value))}</strong></div>`;
+}
+async function showPmoLicenseInfo(){
+ const dialog=$('licenseInfoDialog'),state=$('licenseInfoState'),details=$('licenseInfoDetails'),note=$('licenseInfoNote');
+ state.className='';state.textContent='در حال بررسی مشخصات لایسنس…';details.innerHTML='';note.style.display='none';
+ if(!dialog.open)dialog.showModal();
+ let code='';try{code=localStorage.getItem(PMO_LICENSE_STORAGE)||''}catch(e){}
+ if(!code&&!pmoActiveLicense){state.className='warn';state.textContent='برای این مرورگر هنوز کد لایسنس ثبت نشده است.';details.innerHTML=pmoLicenseField('وضعیت','فعال‌سازی انجام نشده');note.textContent='برای فعال‌سازی یا مشاهده مشخصات مجوز، کد لایسنس صادرشده را وارد کنید.';note.style.display='block';return}
+ try{
+  const lic=code?await verifyPmoLicense(code,{allowExpired:true}):pmoActiveLicense;pmoActiveLicense=lic;
+  const today=pmoToday();let status='فعال',stateClass='good';
+  if(today<lic.start){status='هنوز شروع نشده';stateClass='warn'}
+  else if(!lic.perpetual&&today>lic.end){status='منقضی شده';stateClass='error'}
+  state.className=stateClass;state.textContent='وضعیت لایسنس: '+status;
+  const userLimit=Number(lic.maxUsers)===0?'نامحدود':faInt(lic.maxUsers)+' ارزیاب';
+  const projectLimit=Number(lic.maxProjects)===0?'نامحدود':faInt(lic.maxProjects)+' پروژه';
+  let issued='—';if(lic.issuedAt){const dt=new Date(lic.issuedAt);if(Number.isFinite(dt.getTime()))issued=dt.toLocaleString('fa-IR')}
+  details.innerHTML=[
+   pmoLicenseField('نام مشتری / سازمان',lic.customer),
+   pmoLicenseField('شناسه لایسنس',lic.licenseId),
+   pmoLicenseField('محصول',lic.product+' · نسخه '+lic.ver),
+   pmoLicenseField('نوع اعتبار',lic.perpetual?'دائمی':'مدت‌دار'),
+   pmoLicenseField('تاریخ شروع',pmoLicenseDateText(lic.start)),
+   pmoLicenseField('تاریخ پایان',lic.perpetual?'بدون تاریخ پایان':pmoLicenseDateText(lic.end)),
+   pmoLicenseField('سقف ارزیاب‌ها',userLimit),
+   pmoLicenseField('ارزیاب‌های ثبت‌شده',faInt(Object.keys((typeof S==='object'&&S.raters)||{}).length)+' نفر'),
+   pmoLicenseField('سقف پروژه‌ها',projectLimit),
+   pmoLicenseField('تاریخ صدور',issued)
+  ].join('');
+  if(lic.note){note.textContent='یادداشت تهیه‌کننده: '+lic.note;note.style.display='block'}
+  if(status!=='فعال'){note.textContent=(note.textContent?note.textContent+' · ':'')+'برای استفاده از سامانه، لایسنس معتبر یا تمدیدشده وارد کنید.';note.style.display='block'}
+ }catch(e){
+  pmoActiveLicense=null;state.className='error';state.textContent='کد ذخیره‌شده معتبر نیست یا امضای دیجیتال آن تأیید نشد.';
+  details.innerHTML=pmoLicenseField('وضعیت','نیازمند بررسی یا ثبت مجدد');
+  note.textContent=e&&e.message?e.message:'لطفاً کد لایسنس معتبر را دوباره وارد کنید.';note.style.display='block';
+ }
+}
+function openPmoLicenseActivationFromInfo(){
+ if($('licenseInfoDialog').open)$('licenseInfoDialog').close();
+ pmoPendingAction='license-info';openPmoLicenseDialog('کد لایسنس را وارد کنید تا بررسی و مشخصات آن نمایش داده شود.');
+}
+
+
+/* ---------- ui ---------- */
+const HOME_PMO_STAGES=[
+ {x:81,y:285,title:'سطح ۰ · فاقد سیستم',detail:'رویکرد یا فرآیند مشخصی وجود ندارد'},
+ {x:188,y:250,title:'سطح ۱ · ابتدایی / فردمحور',detail:'فعالیت‌ها فردمحور و موردی انجام می‌شوند'},
+ {x:295,y:215,title:'سطح ۲ · تکرارشونده',detail:'برخی روش‌ها تکرار می‌شوند؛ اما استاندارد نیستند'},
+ {x:402,y:180,title:'سطح ۳ · تعریف‌شده',detail:'فرآیندها مستند و استاندارد شده‌اند'},
+ {x:509,y:145,title:'سطح ۴ · مدیریت‌شده',detail:'عملکرد با شاخص‌ها پایش و کنترل می‌شود'},
+ {x:616,y:110,title:'سطح ۵ · بهینه / تعالی',detail:'بهبود مستمر، داده‌محوری و الگوبرداری وجود دارد'}
+];
+let homePmoStageIndex=0,homePmoTimer=null;
+function updateHomePmoStage(){
+ const stage=HOME_PMO_STAGES[homePmoStageIndex];
+ const title=document.getElementById('orgTipTitle'),detail=document.getElementById('orgTipDetail');
+ if(title)title.textContent=stage.title;
+ if(detail)detail.textContent=stage.detail;
+ const marker=document.getElementById('orgJourney');
+ const tipBox=document.getElementById('orgTipBox');
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ /* Keep the wider explanation card fully inside the SVG at the first and last step. */
+ if(tipBox){const offset=homePmoStageIndex===0?49:(homePmoStageIndex===HOME_PMO_STAGES.length-1?-56:0);tipBox.setAttribute('transform',`translate(${offset} 0)`);}
+ if(marker&&reduced)marker.setAttribute('transform',`translate(${stage.x} ${stage.y})`);
+}
+function startHomePmoJourney(){
+ if(homePmoTimer)clearInterval(homePmoTimer);
+ homePmoStageIndex=0;
+ const marker=document.getElementById('orgJourney');
+ const motion=document.getElementById('orgTravelMotion');
+ if(marker)marker.setAttribute('transform','translate(81 285)');
+ updateHomePmoStage();
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!reduced&&motion&&typeof motion.beginElement==='function'){
+  try{motion.beginElement()}catch(e){}
+ }
+ homePmoTimer=setInterval(()=>{
+  homePmoStageIndex=(homePmoStageIndex+1)%HOME_PMO_STAGES.length;
+  updateHomePmoStage();
+ },5000);
+}
+function stopHomePmoJourney(){if(homePmoTimer){clearInterval(homePmoTimer);homePmoTimer=null}}
+function replayPmoLevels(){
+ const visual=document.querySelector('.maturity-visual');
+ if(!visual)return;
+ visual.classList.remove('animate-in');
+ void visual.offsetWidth;
+ visual.classList.add('animate-in');
+ startHomePmoJourney();
+}
+function goHome(){
+ document.body.classList.remove('app-mode','guide-mode');
+ document.body.classList.add('home-mode');
+ replayPmoLevels();
+ $('sticky').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function openGuide(){requestPmoAccess('guide')}
+function openGuidePage(){
+ stopHomePmoJourney();
+ document.body.classList.remove('home-mode','app-mode');
+ document.body.classList.add('guide-mode');
+ $('sticky').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function openAssessment(){requestPmoAccess('assessment')}
+function setView(v){
+ if(!pmoActiveLicense||(!pmoActiveLicense.perpetual&&pmoToday()>pmoActiveLicense.end)){requestPmoAccess('view:'+v);return}
+ stopHomePmoJourney();
+ document.body.classList.remove('home-mode','guide-mode');
+ document.body.classList.add('app-mode');
+ ['score','dash','res'].forEach(k=>{$('view-'+k).classList.toggle('active',k===v);$('tab-'+k).classList.toggle('active',k===v)});
+ $('sticky').style.display=v==='score'?'block':'none';
+ if(v==='dash'){buildDashSel();renderDash()}if(v==='res')renderRes();
+ window.scrollTo({top:0});
+}
+/* appearance */
+const PRE={navy:['#091a40','#143272','#e0a920'],green:['#06382e','#0d6b57','#e3b341'],purple:['#2a1257','#5b2ea6','#f0b429'],charcoal:['#1c1f26','#3b4252','#e0a920'],maroon:['#4a0f1d','#8a1f3c','#e8b04a']};
+const PNAME={navy:'سرمه‌ای',green:'سبز',purple:'بنفش',charcoal:'ذغالی',maroon:'عنابی'};
+const UI0={font:'Vazirmatn',size:100,bold:0,mode:'auto',preset:'navy',bg:'',hdr:''};
+let UI={...UI0};
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,k)=>'#'+hx(a).map((v,i)=>Math.round(v+(hx(b)[i]-v)*k).toString(16).padStart(2,'0')).join('');
+const lum=h=>{const c=hx(h);return(.299*c[0]+.587*c[1]+.114*c[2])/255};
+function loadUI(){try{const u=JSON.parse(localStorage.getItem('pmo_ui')||'null');if(u)UI={...UI0,...u};else{const t=localStorage.getItem('pmo_theme');if(t)UI.mode=t}}catch(e){}}
+function saveUI(){try{localStorage.setItem('pmo_ui',JSON.stringify(UI))}catch(e){}}
+function applyUI(){
+ const r=document.documentElement,st=r.style,set=(k,v)=>st.setProperty(k,v),p=PRE[UI.preset]||PRE.navy;
+ set('--ff',`'${UI.font}',Tahoma,'Segoe UI',sans-serif`);
+ document.body.style.zoom=UI.size/100;document.body.classList.toggle('fw-b',!!UI.bold);
+ if(UI.mode==='auto')delete r.dataset.theme;else r.dataset.theme=UI.mode;
+ set('--navy',UI.hdr||p[0]);set('--navy2',UI.hdr?mix(UI.hdr,'#ffffff',.2):p[1]);set('--gold',p[2]);
+ const keys=['--bg','--panel','--p2','--bd','--tx','--dim','--faint'];
+ if(UI.bg){const L=lum(UI.bg)>.55;[UI.bg,L?'#ffffff':mix(UI.bg,'#ffffff',.07),L?mix(UI.bg,'#ffffff',.65):mix(UI.bg,'#ffffff',.12),L?mix(UI.bg,'#000000',.12):mix(UI.bg,'#ffffff',.2),L?'#13203c':'#eaf0ff',L?'#52617d':'#a6b3d1',L?'#8190aa':'#7685a8'].forEach((v,i)=>set(keys[i],v))}
+ else keys.forEach(k=>st.removeProperty(k));
+ $('uFont').value=UI.font;$('uSize').value=UI.size;$('uSizeV').textContent=faInt(UI.size)+'٪';$('uWeight').value=String(UI.bold);$('uMode').value=UI.mode;
+ $('uBg').value=UI.bg||'#edf1f7';$('uHdr').value=UI.hdr||p[0];
+ $('uSw').innerHTML=Object.keys(PRE).map(k=>`<button type="button" class="${!UI.hdr&&UI.preset===k?'on':''}" style="background:linear-gradient(135deg,${PRE[k][0]},${PRE[k][1]})" onclick="uiPre('${k}')" title="${PNAME[k]}" aria-label="${PNAME[k]}"></button>`).join('');
+}
+function uiSet(){UI.font=$('uFont').value;UI.size=Number($('uSize').value);UI.bold=Number($('uWeight').value);UI.mode=$('uMode').value;saveUI();applyUI()}
+function uiPre(k){UI.preset=k;UI.hdr='';saveUI();applyUI()}
+function uiReset(){UI={...UI0};saveUI();applyUI()}
+function closeMenus(){document.querySelectorAll('.pcard').forEach(c=>c.classList.remove('open'));document.querySelectorAll('.pmenu>.ibtn').forEach(b=>b.setAttribute('aria-expanded','false'))}
+function toggleMenu(e,card,btn){e.stopPropagation();const c=$(card),was=c.classList.contains('open');closeMenus();if(!was){c.classList.add('open');$(btn).setAttribute('aria-expanded','true')}}
+document.addEventListener('click',e=>{if(!e.target.closest('.pcard'))closeMenus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
+
+function init(){
+ loadUI();load();applyUI();buildTiles();buildChips();buildSections();buildRaterBar();applyAll();toggleSec(0,true);
+ $('raterSel').addEventListener('change',e=>{S.cur=e.target.value;persist(1);buildRaterBar();applyAll()});
+ $('raterName').addEventListener('input',e=>{me().label=e.target.value;me().updatedAt=Date.now();const o=$('raterSel').selectedOptions[0];if(o)o.textContent=e.target.value||'ارزیاب بدون نام';$('avatar').textContent=(e.target.value||'؟').trim().charAt(0)||'؟';persist()});
+ setStatus(Object.keys(me().scores).length?'بازیابی شد از ذخیره‌سازی':'آماده',1);
+}
+init();
+startHomePmoJourney();
+</script>
+</body>
+</html>
